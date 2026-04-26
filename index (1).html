@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frenchly — Learn French</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b10;--surface:#13131a;--surface2:#1a1a24;--surface3:#22222f;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--accent:#c9a96e;--accent2:#e8c98a;--text:#f0ede6;--muted:#7a7785;--muted2:#b0adb8;--er:#5b9cf6;--ir:#7ec8a4;--re:#d47fa6;--ref:#c9a96e;--nav-w:230px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+nav{width:var(--nav-w);background:var(--surface);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;display:flex;flex-direction:column;z-index:200;transition:transform .25s}
+.nav-logo{padding:1.75rem 1.5rem 1.25rem;border-bottom:1px solid var(--border)}
+.nav-logo h1{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--text)}
+.nav-logo h1 span{color:var(--accent)}
+.nav-logo p{font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.nav-section{padding:.75rem 0 .25rem}
+.nav-label{padding:0 1.25rem .35rem;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.nav-link{display:flex;align-items:center;gap:10px;padding:.5rem 1.25rem;font-size:.86rem;color:var(--muted2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;user-select:none}
+.nav-link:hover{background:var(--surface2);color:var(--text)}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(201,169,110,.07)}
+.nav-icon{font-size:.9rem;width:18px;text-align:center}
+.nav-footer{margin-top:auto;padding:1rem 1.25rem;border-top:1px solid var(--border);font-size:.7rem;color:var(--muted)}
+main{margin-left:var(--nav-w);flex:1;min-height:100vh}
+.page{display:none}.page.active{display:block}
+.topbar{padding:1.4rem 2rem 1rem;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.page-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;display:flex;align-items:center;gap:12px}
+.page-title span{color:var(--accent)}
+.home-btn{display:none;align-items:center;gap:5px;font-size:.75rem;color:var(--muted);background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.home-btn:hover{color:var(--accent);border-color:var(--accent)}
+.page-title-text{cursor:pointer;transition:opacity .15s}
+.page-title-text:hover{opacity:.75}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{font-size:.72rem;padding:3px 10px;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-weight:500;white-space:nowrap}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.35;pointer-events:none}
+input.search-bar{padding:7px 12px 7px 34px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none;width:210px;transition:border-color .15s}
+input.search-bar:focus{border-color:var(--accent)}
+input.search-bar::placeholder{color:var(--muted)}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;padding:.8rem 2rem;border-bottom:1px solid var(--border);background:var(--bg)}
+.filter-btn{padding:5px 13px;border-radius:20px;font-size:.77rem;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted2);transition:all .15s;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#0b0b10}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;padding:1.4rem 2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .15s}
+.card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.card.open{border-color:rgba(201,169,110,.3)}
+.card-header{padding:13px 15px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.card-num{font-size:.67rem;color:var(--muted);min-width:22px;font-variant-numeric:tabular-nums}
+.card-info{flex:1}
+.card-fr{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card-en{font-size:.77rem;color:var(--muted);margin-top:2px}
+.chevron{color:var(--muted);transition:transform .2s;font-size:.85rem;flex-shrink:0}
+.card.open .chevron{transform:rotate(180deg)}
+.card-body{display:none;border-top:1px solid var(--border);padding:13px 15px}
+.card.open .card-body{display:block;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tpill{font-size:.61rem;font-weight:500;padding:2px 7px;border-radius:10px;letter-spacing:.03em;flex-shrink:0}
+.tpill-er{background:rgba(91,156,246,.15);color:var(--er)}
+.tpill-ir{background:rgba(126,200,164,.15);color:var(--ir)}
+.tpill-re{background:rgba(212,127,166,.15);color:var(--re)}
+.tpill-ref{background:rgba(201,169,110,.15);color:var(--ref)}
+.top10-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.conj-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.conj-tab{padding:4px 10px;font-size:.73rem;border-radius:6px;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted2);font-family:'DM Sans',sans-serif;transition:all .12s}
+.conj-tab:hover{border-color:var(--accent);color:var(--accent)}
+.conj-tab.active{background:var(--accent);border-color:var(--accent);color:#0b0b10;font-weight:500}
+.conj-pane{display:none}.conj-pane.active{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-bottom:10px}
+.conj-row{display:flex;gap:8px;padding:3px 0;font-size:.8rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.pron{color:var(--muted);min-width:52px;font-size:.75rem;font-weight:300}
+.form{color:var(--text);font-weight:500}
+.example-box{background:var(--surface2);border-radius:7px;padding:9px 11px;border-left:2px solid var(--accent);margin-top:4px}
+.ex-fr{font-size:.84rem;color:var(--text);font-style:italic;margin-bottom:2px}
+.ex-en{font-size:.76rem;color:var(--muted)}
+.vocab-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;transition:border-color .15s}
+.vocab-card:hover{border-color:var(--border2)}
+.vocab-fr{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600}
+.vocab-en{font-size:.79rem;color:var(--muted);margin-top:3px}
+.vocab-ex{font-size:.76rem;color:var(--muted2);margin-top:6px;font-style:italic;border-top:1px solid var(--border);padding-top:6px}
+.vocab-cat{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;font-weight:500}
+.tense-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;padding:1.4rem 2rem}
+.tense-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+.tense-name{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:3px}
+.tense-eng{font-size:.76rem;color:var(--accent);margin-bottom:8px}
+.tense-desc{font-size:.8rem;color:var(--muted2);line-height:1.6;margin-bottom:14px}
+.tense-table{width:100%;font-size:.8rem;border-collapse:collapse;margin-bottom:10px}
+.tense-table th{text-align:left;color:var(--muted);font-weight:400;padding:3px 0;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.tense-table td{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.tense-table td:first-child{color:var(--muted);min-width:60px;font-size:.75rem}
+.tense-table td:last-child{color:var(--text);font-weight:500}
+.tense-formula{background:var(--surface2);border-radius:6px;padding:7px 10px;font-size:.76rem;color:var(--muted2);margin-top:10px}
+.tense-formula strong{color:var(--accent)}
+.tense-usage{margin-top:10px;padding-left:16px}
+.tense-usage li{font-size:.78rem;color:var(--muted2);margin-bottom:4px}
+.grammar-sec{padding:1.4rem 2rem;max-width:880px}
+.grammar-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px}
+.grammar-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:6px;color:var(--accent2)}
+.grammar-card p{font-size:.84rem;color:var(--muted2);line-height:1.7;margin-bottom:10px}
+.grammar-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+.grammar-table th{text-align:left;padding:6px 10px;background:var(--surface2);color:var(--muted);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+.grammar-table td{padding:7px 10px;border-bottom:1px solid var(--border)}
+.grammar-table td:first-child{color:var(--accent);font-weight:500}
+.grammar-ex{background:var(--surface2);border-left:2px solid var(--ir);border-radius:6px;padding:9px 12px;margin:6px 0;font-size:.82rem}
+.grammar-ex .gfr{color:var(--text);font-style:italic;margin-bottom:3px}
+.grammar-ex .gen{color:var(--muted);font-size:.76rem}
+.tip-box{margin-top:10px;font-size:.78rem;color:var(--accent2);background:rgba(201,169,110,.06);border-radius:6px;padding:8px 10px}
+.numbers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;padding:1.4rem 2rem}
+.num-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;transition:border-color .15s}
+.num-card:hover{border-color:var(--border2)}
+.num-digit{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--accent);font-weight:700}
+.num-fr{font-size:.86rem;font-weight:500;margin-top:3px}
+.num-pron{font-size:.68rem;color:var(--muted);margin-top:2px;font-style:italic}
+.home-hero{padding:3.5rem 2rem 2rem;max-width:720px}
+.home-hero h2{font-family:'Playfair Display',serif;font-size:2.6rem;line-height:1.2;margin-bottom:1rem}
+.home-hero h2 em{color:var(--accent);font-style:italic}
+.home-hero p{font-size:.93rem;color:var(--muted2);line-height:1.8;margin-bottom:2rem}
+.home-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:11px;padding:0 2rem 2.5rem}
+.home-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
+.home-card:hover{border-color:rgba(201,169,110,.4);transform:translateY(-2px);background:var(--surface2)}
+.home-card-icon{font-size:1.4rem;margin-bottom:.5rem}
+.home-card-title{font-weight:500;font-size:.92rem;margin-bottom:4px;color:var(--text)}
+.home-card-desc{font-size:.76rem;color:var(--muted);line-height:1.5}
+.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:300;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:8px;cursor:pointer}
+.hamburger span{display:block;width:18px;height:2px;background:var(--text);margin:3px 0;border-radius:2px;transition:all .2s}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150}
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--muted)}
+.empty-state h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.5rem;color:var(--muted2)}
+.quiz-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1.4rem 2rem;max-width:600px}
+.quiz-q{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1rem;color:var(--text)}
+.quiz-input{width:100%;padding:10px 14px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:1rem;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:.75rem;transition:border-color .15s}
+.quiz-input:focus{border-color:var(--accent)}
+.quiz-btn{padding:9px 22px;background:var(--accent);border:none;border-radius:8px;color:#0b0b10;font-weight:600;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;margin-right:8px;transition:opacity .15s}
+.quiz-btn:hover{opacity:.85}
+.quiz-btn.secondary{background:transparent;border:1px solid var(--border2);color:var(--muted2)}
+.quiz-feedback{margin-top:.75rem;padding:10px 12px;border-radius:8px;font-size:.88rem;display:none}
+.quiz-feedback.correct{background:rgba(126,200,164,.15);border:1px solid var(--ir);color:var(--ir)}
+.quiz-feedback.wrong{background:rgba(212,127,166,.15);border:1px solid var(--re);color:var(--re)}
+.quiz-score{font-size:.8rem;color:var(--muted);margin-top:.75rem}
+@media(max-width:768px){nav{transform:translateX(-100%)}nav.open{transform:none}main{margin-left:0}.hamburger{display:block}.overlay.show{display:block}.topbar{padding:1rem 1rem 1rem 3.5rem}.card-grid,.tense-grid,.home-cards,.numbers-grid,.grammar-sec{padding:1rem}.filter-row{padding:.75rem 1rem}input.search-bar{width:150px}.home-hero{padding:2.5rem 1rem 1.5rem}.home-hero h2{font-size:1.8rem}.home-btn{display:flex!important}}
+</style>
+</head>
+<body>
+<button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+<div class="overlay" id="overlay"></div>
+
+<nav id="nav">
+  <div class="nav-logo" onclick="navigate('home')" style="cursor:pointer;transition:opacity .15s" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'" title="Go to Home"><h1>French<span>ly</span></h1><p>Learn French Online</p></div>
+  <div class="nav-section">
+    <div class="nav-label">Start Here</div>
+    <div class="nav-link active" data-page="home"><span class="nav-icon">🏠</span> Home</div>
+    <div class="nav-link" data-page="quiz"><span class="nav-icon">🧠</span> Vocab Quiz</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Verbs</div>
+    <div class="nav-link" data-page="verbs"><span class="nav-icon">📖</span> All Verbs (200+)</div>
+    <div class="nav-link" data-page="tenses"><span class="nav-icon">⏱️</span> Tenses Explained</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Vocabulary</div>
+    <div class="nav-link" data-page="vocab"><span class="nav-icon">💬</span> Common Words</div>
+    <div class="nav-link" data-page="numbers"><span class="nav-icon">🔢</span> Numbers</div>
+    <div class="nav-link" data-page="phrases"><span class="nav-icon">💡</span> Useful Phrases</div>
+    <div class="nav-link" data-page="colors"><span class="nav-icon">🎨</span> Colors</div>
+    <div class="nav-link" data-page="days"><span class="nav-icon">📅</span> Days & Months</div>
+    <div class="nav-link" data-page="body"><span class="nav-icon">🧍</span> Body Parts</div>
+    <div class="nav-link" data-page="food"><span class="nav-icon">🍞</span> Food & Drink</div>
+    <div class="nav-link" data-page="travel"><span class="nav-icon">✈️</span> Travel French</div>
+    <div class="nav-link" data-page="family"><span class="nav-icon">👨‍👩‍👧</span> Family</div>
+    <div class="nav-link" data-page="school"><span class="nav-icon">🎓</span> School & Work</div>
+    <div class="nav-link" data-page="weather"><span class="nav-icon">🌤️</span> Weather</div>
+    <div class="nav-link" data-page="emotions"><span class="nav-icon">😊</span> Emotions</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Grammar</div>
+    <div class="nav-link" data-page="grammar"><span class="nav-icon">📐</span> Grammar Rules</div>
+    <div class="nav-link" data-page="articles"><span class="nav-icon">✏️</span> Articles</div>
+    <div class="nav-link" data-page="pronouns"><span class="nav-icon">👤</span> Pronouns</div>
+    <div class="nav-link" data-page="prepositions"><span class="nav-icon">📍</span> Prepositions</div>
+  </div>
+  <div class="nav-footer" onclick="navigate('home')" style="cursor:pointer" title="Go Home">🇫🇷 Frenchly — Free forever<br><span style="color:var(--accent);font-size:.65rem">Press Esc to go Home</span></div>
+</nav>
+
+<main id="main">
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <h2>Learn French <em>the right way</em></h2>
+    <p>Your complete, free French learning reference. 200+ verbs with full conjugations across 6 tenses, vocabulary, grammar, phrases and more. No sign-up needed.</p>
+  </div>
+  <div class="home-cards" id="home-cards"></div>
+</div>
+
+<!-- QUIZ -->
+<div class="page" id="page-quiz">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Vocab <span>Quiz</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="quiz-box">
+    <div id="quiz-mode-btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem">
+      <button class="quiz-btn active" id="qmode-verb" onclick="setQuizMode('verb')">Verb Meanings</button>
+      <button class="quiz-btn secondary" id="qmode-conj" onclick="setQuizMode('conj')">Conjugation</button>
+      <button class="quiz-btn secondary" id="qmode-vocab" onclick="setQuizMode('vocab')">Vocabulary</button>
+    </div>
+    <div id="quiz-q" class="quiz-q"></div>
+    <div id="quiz-hint" style="font-size:.78rem;color:var(--muted);margin-bottom:.75rem"></div>
+    <input class="quiz-input" id="quiz-input" placeholder="Type your answer…" autocomplete="off" />
+    <div>
+      <button class="quiz-btn" onclick="checkAnswer()">Check</button>
+      <button class="quiz-btn secondary" onclick="nextQuestion()">Skip →</button>
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <div class="quiz-score" id="quiz-score"></div>
+  </div>
+</div>
+
+<!-- VERBS -->
+<div class="page" id="page-verbs">
+  <div class="topbar">
+    <div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">French <span>Verbs</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="#fff" stroke-width="1.3"/><path d="M11 11l3 3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <input class="search-bar" id="verb-search" placeholder="Search verb…" autocomplete="off">
+      </div>
+      <span class="badge" id="verb-count">200 verbs</span>
+    </div>
+  </div>
+  <div class="filter-row" id="verb-filters"></div>
+  <div class="card-grid" id="verb-grid"></div>
+</div>
+
+<!-- VOCAB -->
+<div class="page" id="page-vocab">
+  <div class="topbar">
+    <div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Common <span>Words</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="#fff" stroke-width="1.3"/><path d="M11 11l3 3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <input class="search-bar" id="vocab-search" placeholder="Search word…" autocomplete="off">
+      </div>
+      <span class="badge" id="vocab-count">words</span>
+    </div>
+  </div>
+  <div class="filter-row" id="vocab-filters"></div>
+  <div class="card-grid" id="vocab-grid"></div>
+</div>
+
+<!-- NUMBERS -->
+<div class="page" id="page-numbers">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">French <span>Numbers</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="numbers-grid" id="numbers-grid"></div>
+</div>
+
+<!-- PHRASES -->
+<div class="page" id="page-phrases">
+  <div class="topbar">
+    <div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Useful <span>Phrases</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="#fff" stroke-width="1.3"/><path d="M11 11l3 3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <input class="search-bar" id="phrase-search" placeholder="Search phrase…" autocomplete="off">
+      </div>
+    </div>
+  </div>
+  <div class="filter-row" id="phrase-filters"></div>
+  <div class="card-grid" id="phrase-grid"></div>
+</div>
+
+<!-- COLORS -->
+<div class="page" id="page-colors">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">French <span>Colors</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="card-grid" id="color-grid"></div>
+</div>
+
+<!-- DAYS -->
+<div class="page" id="page-days">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Days, Months <span>&amp; Time</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="filter-row" id="days-filters"></div>
+  <div class="card-grid" id="days-grid"></div>
+</div>
+
+<!-- BODY -->
+<div class="page" id="page-body">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Body <span>Parts</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="card-grid" id="body-grid"></div>
+</div>
+
+<!-- FOOD -->
+<div class="page" id="page-food">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Food <span>&amp; Drink</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="filter-row" id="food-filters"></div>
+  <div class="card-grid" id="food-grid"></div>
+</div>
+
+<!-- TRAVEL -->
+<div class="page" id="page-travel">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Travel <span>French</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="card-grid" id="travel-grid"></div>
+</div>
+
+<!-- FAMILY -->
+<div class="page" id="page-family">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Family <span>&amp; Relationships</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="card-grid" id="family-grid"></div>
+</div>
+
+<!-- SCHOOL -->
+<div class="page" id="page-school">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">School <span>&amp; Work</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="card-grid" id="school-grid"></div>
+</div>
+
+<!-- WEATHER -->
+<div class="page" id="page-weather">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Weather <span>&amp; Nature</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="card-grid" id="weather-grid"></div>
+</div>
+
+<!-- EMOTIONS -->
+<div class="page" id="page-emotions">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Emotions <span>&amp; Feelings</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="card-grid" id="emotions-grid"></div>
+</div>
+
+<!-- TENSES -->
+<div class="page" id="page-tenses">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">French <span>Tenses</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="tense-grid" id="tense-grid"></div>
+</div>
+
+<!-- GRAMMAR -->
+<div class="page" id="page-grammar">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">Grammar <span>Rules</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="grammar-sec" id="grammar-sec"></div>
+</div>
+
+<!-- ARTICLES -->
+<div class="page" id="page-articles">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">French <span>Articles</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="grammar-sec" id="articles-sec"></div>
+</div>
+
+<!-- PRONOUNS -->
+<div class="page" id="page-pronouns">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">French <span>Pronouns</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="grammar-sec" id="pronouns-sec"></div>
+</div>
+
+<!-- PREPOSITIONS -->
+<div class="page" id="page-prepositions">
+  <div class="topbar"><div class="page-title"><span class="page-title-text" onclick="navigate('home')" title="Click to go Home">French <span>Prepositions</span></span><button class="home-btn" onclick="navigate('home')">🏠 Home</button></div></div>
+  <div class="grammar-sec" id="prepositions-sec"></div>
+</div>
+
+</main>
+<script>
+// ═══ ALL DATA ═══
+const TENSE_KEYS=["present","passe","imparfait","futur","conditionnel","subjonctif"];
+const TENSE_LABELS=["Présent","Passé Composé","Imparfait","Futur Simple","Conditionnel","Subjonctif"];
+const PRONOUNS=["je","tu","il/elle","nous","vous","ils/elles"];
+const PILL={"-er":"tpill-er","-ir":"tpill-ir","-re":"tpill-re","reflexive":"tpill-ref"};
+const PLBL={"-er":"-ER","-ir":"-IR","-re":"-RE/Irreg","reflexive":"Réfl."};
+
+function mkV(n,fr,en,top10,type,p,pc,imp,fut,cond,subj,exFr,exEn){
+  const P=PRONOUNS;
+  function obj(forms){const o={};P.forEach((p,i)=>o[p]=forms[i]||"—");return o;}
+  return{n,fr,en,top10,type,
+    conj:{present:obj(p),passe:obj(pc),imparfait:obj(imp),futur:obj(fut),conditionnel:obj(cond),subjonctif:obj(subj)},
+    ex:{fr:exFr,en:exEn}};
+}
+
+const VERBS=[
+mkV(1,"Être","to be",true,"-re",["suis","es","est","sommes","êtes","sont"],["ai été","as été","a été","avons été","avez été","ont été"],["étais","étais","était","étions","étiez","étaient"],["serai","seras","sera","serons","serez","seront"],["serais","serais","serait","serions","seriez","seraient"],["sois","sois","soit","soyons","soyez","soient"],"Je suis étudiant.","I am a student."),
+mkV(2,"Avoir","to have",true,"-re",["ai","as","a","avons","avez","ont"],["ai eu","as eu","a eu","avons eu","avez eu","ont eu"],["avais","avais","avait","avions","aviez","avaient"],["aurai","auras","aura","aurons","aurez","auront"],["aurais","aurais","aurait","aurions","auriez","auraient"],["aie","aies","ait","ayons","ayez","aient"],"Nous avons un chien.","We have a dog."),
+mkV(3,"Faire","to do/make",true,"-re",["fais","fais","fait","faisons","faites","font"],["ai fait","as fait","a fait","avons fait","avez fait","ont fait"],["faisais","faisais","faisait","faisions","faisiez","faisaient"],["ferai","feras","fera","ferons","ferez","feront"],["ferais","ferais","ferait","ferions","feriez","feraient"],["fasse","fasses","fasse","fassions","fassiez","fassent"],"Elle fait la cuisine.","She is cooking."),
+mkV(4,"Aller","to go",true,"-er",["vais","vas","va","allons","allez","vont"],["suis allé(e)","es allé(e)","est allé(e)","sommes allé(e)s","êtes allé(e)s","sont allé(e)s"],["allais","allais","allait","allions","alliez","allaient"],["irai","iras","ira","irons","irez","iront"],["irais","irais","irait","irions","iriez","iraient"],["aille","ailles","aille","allions","alliez","aillent"],"Ils vont à Paris demain.","They are going to Paris tomorrow."),
+mkV(5,"Vouloir","to want",true,"-re",["veux","veux","veut","voulons","voulez","veulent"],["ai voulu","as voulu","a voulu","avons voulu","avez voulu","ont voulu"],["voulais","voulais","voulait","voulions","vouliez","voulaient"],["voudrai","voudras","voudra","voudrons","voudrez","voudront"],["voudrais","voudrais","voudrait","voudrions","voudriez","voudraient"],["veuille","veuilles","veuille","voulions","vouliez","veuillent"],"Tu veux un café?","Do you want a coffee?"),
+mkV(6,"Pouvoir","to be able to",true,"-re",["peux","peux","peut","pouvons","pouvez","peuvent"],["ai pu","as pu","a pu","avons pu","avez pu","ont pu"],["pouvais","pouvais","pouvait","pouvions","pouviez","pouvaient"],["pourrai","pourras","pourra","pourrons","pourrez","pourront"],["pourrais","pourrais","pourrait","pourrions","pourriez","pourraient"],["puisse","puisses","puisse","puissions","puissiez","puissent"],"Vous pouvez partir.","You can leave."),
+mkV(7,"Devoir","to have to/must",true,"-re",["dois","dois","doit","devons","devez","doivent"],["ai dû","as dû","a dû","avons dû","avez dû","ont dû"],["devais","devais","devait","devions","deviez","devaient"],["devrai","devras","devra","devrons","devrez","devront"],["devrais","devrais","devrait","devrions","devriez","devraient"],["doive","doives","doive","devions","deviez","doivent"],"Je dois finir ce travail.","I must finish this work."),
+mkV(8,"Dire","to say",true,"-re",["dis","dis","dit","disons","dites","disent"],["ai dit","as dit","a dit","avons dit","avez dit","ont dit"],["disais","disais","disait","disions","disiez","disaient"],["dirai","diras","dira","dirons","direz","diront"],["dirais","dirais","dirait","dirions","diriez","diraient"],["dise","dises","dise","disions","disiez","disent"],"Qu'est-ce que tu dis?","What are you saying?"),
+mkV(9,"Mettre","to put",true,"-re",["mets","mets","met","mettons","mettez","mettent"],["ai mis","as mis","a mis","avons mis","avez mis","ont mis"],["mettais","mettais","mettait","mettions","mettiez","mettaient"],["mettrai","mettras","mettra","mettrons","mettrez","mettront"],["mettrais","mettrais","mettrait","mettrions","mettriez","mettraient"],["mette","mettes","mette","mettions","mettiez","mettent"],"Je mets mes clés sur la table.","I put my keys on the table."),
+mkV(10,"Falloir","to be necessary (il faut)",true,"-re",["—","—","faut","—","—","—"],["—","—","a fallu","—","—","—"],["—","—","fallait","—","—","—"],["—","—","faudra","—","—","—"],["—","—","faudrait","—","—","—"],["—","—","faille","—","—","—"],"Il faut travailler.","One must work."),
+mkV(11,"Parler","to speak",false,"-er",["parle","parles","parle","parlons","parlez","parlent"],["ai parlé","as parlé","a parlé","avons parlé","avez parlé","ont parlé"],["parlais","parlais","parlait","parlions","parliez","parlaient"],["parlerai","parleras","parlera","parlerons","parlerez","parleront"],["parlerais","parlerais","parlerait","parlerions","parleriez","parleraient"],["parle","parles","parle","parlions","parliez","parlent"],"Il parle très bien anglais.","He speaks English very well."),
+mkV(12,"Manger","to eat",false,"-er",["mange","manges","mange","mangeons","mangez","mangent"],["ai mangé","as mangé","a mangé","avons mangé","avez mangé","ont mangé"],["mangeais","mangeais","mangeait","mangions","mangiez","mangeaient"],["mangerai","mangeras","mangera","mangerons","mangerez","mangeront"],["mangerais","mangerais","mangerait","mangerions","mangeriez","mangeraient"],["mange","manges","mange","mangions","mangiez","mangent"],"Nous mangeons ensemble.","We eat together."),
+mkV(13,"Boire","to drink",false,"-re",["bois","bois","boit","buvons","buvez","boivent"],["ai bu","as bu","a bu","avons bu","avez bu","ont bu"],["buvais","buvais","buvait","buvions","buviez","buvaient"],["boirai","boiras","boira","boirons","boirez","boiront"],["boirais","boirais","boirait","boirions","boiriez","boiraient"],["boive","boives","boive","buvions","buviez","boivent"],"Tu bois de l'eau?","Do you drink water?"),
+mkV(14,"Dormir","to sleep",false,"-ir",["dors","dors","dort","dormons","dormez","dorment"],["ai dormi","as dormi","a dormi","avons dormi","avez dormi","ont dormi"],["dormais","dormais","dormait","dormions","dormiez","dormaient"],["dormirai","dormiras","dormira","dormirons","dormirez","dormiront"],["dormirais","dormirais","dormirait","dormirions","dormiriez","dormiraient"],["dorme","dormes","dorme","dormions","dormiez","dorment"],"Les enfants dorment.","The children are sleeping."),
+mkV(15,"Venir","to come",false,"-ir",["viens","viens","vient","venons","venez","viennent"],["suis venu(e)","es venu(e)","est venu(e)","sommes venu(e)s","êtes venu(e)s","sont venu(e)s"],["venais","venais","venait","venions","veniez","venaient"],["viendrai","viendras","viendra","viendrons","viendrez","viendront"],["viendrais","viendrais","viendrait","viendrions","viendriez","viendraient"],["vienne","viennes","vienne","venions","veniez","viennent"],"Ils viennent dîner.","They are coming for dinner."),
+mkV(16,"Prendre","to take",false,"-re",["prends","prends","prend","prenons","prenez","prennent"],["ai pris","as pris","a pris","avons pris","avez pris","ont pris"],["prenais","prenais","prenait","prenions","preniez","prenaient"],["prendrai","prendras","prendra","prendrons","prendrez","prendront"],["prendrais","prendrais","prendrait","prendrions","prendriez","prendraient"],["prenne","prennes","prenne","prenions","preniez","prennent"],"Elle prend le train.","She takes the train."),
+mkV(17,"Voir","to see",false,"-re",["vois","vois","voit","voyons","voyez","voient"],["ai vu","as vu","a vu","avons vu","avez vu","ont vu"],["voyais","voyais","voyait","voyions","voyiez","voyaient"],["verrai","verras","verra","verrons","verrez","verront"],["verrais","verrais","verrait","verrions","verriez","verraient"],["voie","voies","voie","voyions","voyiez","voient"],"Je vois les étoiles.","I see the stars."),
+mkV(18,"Savoir","to know (facts)",false,"-re",["sais","sais","sait","savons","savez","savent"],["ai su","as su","a su","avons su","avez su","ont su"],["savais","savais","savait","savions","saviez","savaient"],["saurai","sauras","saura","saurons","saurez","sauront"],["saurais","saurais","saurait","saurions","sauriez","sauraient"],["sache","saches","sache","sachions","sachiez","sachent"],"Tu sais où est la gare?","Do you know where the station is?"),
+mkV(19,"Connaître","to know (people/places)",false,"-re",["connais","connais","connaît","connaissons","connaissez","connaissent"],["ai connu","as connu","a connu","avons connu","avez connu","ont connu"],["connaissais","connaissais","connaissait","connaissions","connaissiez","connaissaient"],["connaîtrai","connaîtras","connaîtra","connaîtrons","connaîtrez","connaîtront"],["connaîtrais","connaîtrais","connaîtrait","connaîtrions","connaîtriez","connaîtraient"],["connaisse","connaisses","connaisse","connaissions","connaissiez","connaissent"],"Tu connais cet acteur?","Do you know this actor?"),
+mkV(20,"Vivre","to live",false,"-re",["vis","vis","vit","vivons","vivez","vivent"],["ai vécu","as vécu","a vécu","avons vécu","avez vécu","ont vécu"],["vivais","vivais","vivait","vivions","viviez","vivaient"],["vivrai","vivras","vivra","vivrons","vivrez","vivront"],["vivrais","vivrais","vivrait","vivrions","vivriez","vivraient"],["vive","vives","vive","vivions","viviez","vivent"],"Ils vivent à Lyon.","They live in Lyon."),
+mkV(21,"Aimer","to love/like",false,"-er",["aime","aimes","aime","aimons","aimez","aiment"],["ai aimé","as aimé","a aimé","avons aimé","avez aimé","ont aimé"],["aimais","aimais","aimait","aimions","aimiez","aimaient"],["aimerai","aimeras","aimera","aimerons","aimerez","aimeront"],["aimerais","aimerais","aimerait","aimerions","aimeriez","aimeraient"],["aime","aimes","aime","aimions","aimiez","aiment"],"J'aime le chocolat.","I love chocolate."),
+mkV(22,"Donner","to give",false,"-er",["donne","donnes","donne","donnons","donnez","donnent"],["ai donné","as donné","a donné","avons donné","avez donné","ont donné"],["donnais","donnais","donnait","donnions","donniez","donnaient"],["donnerai","donneras","donnera","donnerons","donnerez","donneront"],["donnerais","donnerais","donnerait","donnerions","donneriez","donneraient"],["donne","donnes","donne","donnions","donniez","donnent"],"Elle donne un cadeau.","She gives a gift."),
+mkV(23,"Demander","to ask",false,"-er",["demande","demandes","demande","demandons","demandez","demandent"],["ai demandé","as demandé","a demandé","avons demandé","avez demandé","ont demandé"],["demandais","demandais","demandait","demandions","demandiez","demandaient"],["demanderai","demanderas","demandera","demanderons","demanderez","demanderont"],["demanderais","demanderais","demanderait","demanderions","demanderiez","demanderaient"],["demande","demandes","demande","demandions","demandiez","demandent"],"Je demande de l'aide.","I am asking for help."),
+mkV(24,"Trouver","to find",false,"-er",["trouve","trouves","trouve","trouvons","trouvez","trouvent"],["ai trouvé","as trouvé","a trouvé","avons trouvé","avez trouvé","ont trouvé"],["trouvais","trouvais","trouvait","trouvions","trouviez","trouvaient"],["trouverai","trouveras","trouvera","trouverons","trouverez","trouveront"],["trouverais","trouverais","trouverait","trouverions","trouveriez","trouveraient"],["trouve","trouves","trouve","trouvions","trouviez","trouvent"],"Elle trouve les clés.","She finds the keys."),
+mkV(25,"Passer","to pass/spend time",false,"-er",["passe","passes","passe","passons","passez","passent"],["ai passé","as passé","a passé","avons passé","avez passé","ont passé"],["passais","passais","passait","passions","passiez","passaient"],["passerai","passeras","passera","passerons","passerez","passeront"],["passerais","passerais","passerait","passerions","passeriez","passeraient"],["passe","passes","passe","passions","passiez","passent"],"Nous passons devant la boulangerie.","We pass the bakery."),
+mkV(26,"Rester","to stay",false,"-er",["reste","restes","reste","restons","restez","restent"],["suis resté(e)","es resté(e)","est resté(e)","sommes resté(e)s","êtes resté(e)s","sont resté(e)s"],["restais","restais","restait","restions","restiez","restaient"],["resterai","resteras","restera","resterons","resterez","resteront"],["resterais","resterais","resterait","resterions","resteriez","resteraient"],["reste","restes","reste","restions","restiez","restent"],"Il reste à la maison.","He stays home."),
+mkV(27,"Arriver","to arrive",false,"-er",["arrive","arrives","arrive","arrivons","arrivez","arrivent"],["suis arrivé(e)","es arrivé(e)","est arrivé(e)","sommes arrivé(e)s","êtes arrivé(e)s","sont arrivé(e)s"],["arrivais","arrivais","arrivait","arrivions","arriviez","arrivaient"],["arriverai","arriveras","arrivera","arriverons","arriverez","arriveront"],["arriverais","arriverais","arriverait","arriverions","arriveriez","arriveraient"],["arrive","arrives","arrive","arrivions","arriviez","arrivent"],"Le train arrive à midi.","The train arrives at noon."),
+mkV(28,"Partir","to leave",false,"-ir",["pars","pars","part","partons","partez","partent"],["suis parti(e)","es parti(e)","est parti(e)","sommes parti(e)s","êtes parti(e)s","sont parti(e)s"],["partais","partais","partait","partions","partiez","partaient"],["partirai","partiras","partira","partirons","partirez","partiront"],["partirais","partirais","partirait","partirions","partiriez","partiraient"],["parte","partes","parte","partions","partiez","partent"],"Ils partent en vacances.","They leave on vacation."),
+mkV(29,"Sortir","to go out",false,"-ir",["sors","sors","sort","sortons","sortez","sortent"],["suis sorti(e)","es sorti(e)","est sorti(e)","sommes sorti(e)s","êtes sorti(e)s","sont sorti(e)s"],["sortais","sortais","sortait","sortions","sortiez","sortaient"],["sortirai","sortiras","sortira","sortirons","sortirez","sortiront"],["sortirais","sortirais","sortirait","sortirions","sortiriez","sortiraient"],["sorte","sortes","sorte","sortions","sortiez","sortent"],"Nous sortons ce soir.","We go out tonight."),
+mkV(30,"Entrer","to enter",false,"-er",["entre","entres","entre","entrons","entrez","entrent"],["suis entré(e)","es entré(e)","est entré(e)","sommes entré(e)s","êtes entré(e)s","sont entré(e)s"],["entrais","entrais","entrait","entrions","entriez","entraient"],["entrerai","entreras","entrera","entrerons","entrerez","entreront"],["entrerais","entrerais","entrerait","entrerions","entreriez","entreraient"],["entre","entres","entre","entrions","entriez","entrent"],"Elle entre dans la salle.","She enters the room."),
+mkV(31,"Écrire","to write",false,"-re",["écris","écris","écrit","écrivons","écrivez","écrivent"],["ai écrit","as écrit","a écrit","avons écrit","avez écrit","ont écrit"],["écrivais","écrivais","écrivait","écrivions","écriviez","écrivaient"],["écrirai","écriras","écrira","écrirons","écrirez","écriront"],["écrirais","écrirais","écrirait","écririons","écririez","écriraient"],["écrive","écrives","écrive","écrivions","écriviez","écrivent"],"J'écris une lettre.","I am writing a letter."),
+mkV(32,"Lire","to read",false,"-re",["lis","lis","lit","lisons","lisez","lisent"],["ai lu","as lu","a lu","avons lu","avez lu","ont lu"],["lisais","lisais","lisait","lisions","lisiez","lisaient"],["lirai","liras","lira","lirons","lirez","liront"],["lirais","lirais","lirait","lirions","liriez","liraient"],["lise","lises","lise","lisions","lisiez","lisent"],"Nous lisons un livre.","We are reading a book."),
+mkV(33,"Comprendre","to understand",false,"-re",["comprends","comprends","comprend","comprenons","comprenez","comprennent"],["ai compris","as compris","a compris","avons compris","avez compris","ont compris"],["comprenais","comprenais","comprenait","comprenions","compreniez","comprenaient"],["comprendrai","comprendras","comprendra","comprendrons","comprendrez","comprendront"],["comprendrais","comprendrais","comprendrait","comprendrions","comprendriez","comprendraient"],["comprenne","comprennes","comprenne","comprenions","compreniez","comprennent"],"Je ne comprends pas.","I don't understand."),
+mkV(34,"Apprendre","to learn",false,"-re",["apprends","apprends","apprend","apprenons","apprenez","apprennent"],["ai appris","as appris","a appris","avons appris","avez appris","ont appris"],["apprenais","apprenais","apprenait","apprenions","appreniez","apprenaient"],["apprendrai","apprendras","apprendra","apprendrons","apprendrez","apprendront"],["apprendrais","apprendrais","apprendrait","apprendrions","apprendriez","apprendraient"],["apprenne","apprennes","apprenne","apprenions","appreniez","apprennent"],"J'apprends le français.","I am learning French."),
+mkV(35,"Travailler","to work",false,"-er",["travaille","travailles","travaille","travaillons","travaillez","travaillent"],["ai travaillé","as travaillé","a travaillé","avons travaillé","avez travaillé","ont travaillé"],["travaillais","travaillais","travaillait","travaillions","travailliez","travaillaient"],["travaillerai","travailleras","travaillera","travaillerons","travaillerez","travailleront"],["travaillerais","travaillerais","travaillerait","travaillerions","travailleriez","travailleraient"],["travaille","travailles","travaille","travaillions","travailliez","travaillent"],"Il travaille dans une banque.","He works in a bank."),
+mkV(36,"Finir","to finish",false,"-ir",["finis","finis","finit","finissons","finissez","finissent"],["ai fini","as fini","a fini","avons fini","avez fini","ont fini"],["finissais","finissais","finissait","finissions","finissiez","finissaient"],["finirai","finiras","finira","finirons","finirez","finiront"],["finirais","finirais","finirait","finirions","finiriez","finiraient"],["finisse","finisses","finisse","finissions","finissiez","finissent"],"Je finis à dix-huit heures.","I finish at six o'clock."),
+mkV(37,"Attendre","to wait",false,"-re",["attends","attends","attend","attendons","attendez","attendent"],["ai attendu","as attendu","a attendu","avons attendu","avez attendu","ont attendu"],["attendais","attendais","attendait","attendions","attendiez","attendaient"],["attendrai","attendras","attendra","attendrons","attendrez","attendront"],["attendrais","attendrais","attendrait","attendrions","attendriez","attendraient"],["attende","attendes","attende","attendions","attendiez","attendent"],"Nous attendons le bus.","We wait for the bus."),
+mkV(38,"Penser","to think",false,"-er",["pense","penses","pense","pensons","pensez","pensent"],["ai pensé","as pensé","a pensé","avons pensé","avez pensé","ont pensé"],["pensais","pensais","pensait","pensions","pensiez","pensaient"],["penserai","penseras","pensera","penserons","penserez","penseront"],["penserais","penserais","penserait","penserions","penseriez","penseraient"],["pense","penses","pense","pensions","pensiez","pensent"],"Je pense à toi.","I think of you."),
+mkV(39,"Chercher","to look for",false,"-er",["cherche","cherches","cherche","cherchons","cherchez","cherchent"],["ai cherché","as cherché","a cherché","avons cherché","avez cherché","ont cherché"],["cherchais","cherchais","cherchait","cherchions","cherchiez","cherchaient"],["chercherai","chercheras","cherchera","chercherons","chercherez","chercheront"],["chercherais","chercherais","chercherait","chercherions","chercheriez","chercheraient"],["cherche","cherches","cherche","cherchions","cherchiez","cherchent"],"Je cherche mon passeport.","I am looking for my passport."),
+mkV(40,"Appeler","to call",false,"-er",["appelle","appelles","appelle","appelons","appelez","appellent"],["ai appelé","as appelé","a appelé","avons appelé","avez appelé","ont appelé"],["appelais","appelais","appelait","appelions","appeliez","appelaient"],["appellerai","appelleras","appellera","appellerons","appellerez","appelleront"],["appellerais","appellerais","appellerait","appellerions","appelleriez","appelleraient"],["appelle","appelles","appelle","appelions","appeliez","appellent"],"Je t'appelle ce soir.","I'll call you tonight."),
+mkV(41,"Porter","to wear/carry",false,"-er",["porte","portes","porte","portons","portez","portent"],["ai porté","as porté","a porté","avons porté","avez porté","ont porté"],["portais","portais","portait","portions","portiez","portaient"],["porterai","porteras","portera","porterons","porterez","porteront"],["porterais","porterais","porterait","porterions","porteriez","porteraient"],["porte","portes","porte","portions","portiez","portent"],"Elle porte une robe rouge.","She wears a red dress."),
+mkV(42,"Acheter","to buy",false,"-er",["achète","achètes","achète","achetons","achetez","achètent"],["ai acheté","as acheté","a acheté","avons acheté","avez acheté","ont acheté"],["achetais","achetais","achetait","achetions","achetiez","achetaient"],["achèterai","achèteras","achètera","achèterons","achèterez","achèteront"],["achèterais","achèterais","achèterait","achèterions","achèteriez","achèteraient"],["achète","achètes","achète","achetions","achetiez","achètent"],"Elle achète du pain.","She buys bread."),
+mkV(43,"Vendre","to sell",false,"-re",["vends","vends","vend","vendons","vendez","vendent"],["ai vendu","as vendu","a vendu","avons vendu","avez vendu","ont vendu"],["vendais","vendais","vendait","vendions","vendiez","vendaient"],["vendrai","vendras","vendra","vendrons","vendrez","vendront"],["vendrais","vendrais","vendrait","vendrions","vendriez","vendraient"],["vende","vendes","vende","vendions","vendiez","vendent"],"Ils vendent des légumes.","They sell vegetables."),
+mkV(44,"Courir","to run",false,"-ir",["cours","cours","court","courons","courez","courent"],["ai couru","as couru","a couru","avons couru","avez couru","ont couru"],["courais","courais","courait","courions","couriez","couraient"],["courrai","courras","courra","courrons","courrez","courront"],["courrais","courrais","courrait","courrions","courriez","courraient"],["coure","coures","coure","courions","couriez","courent"],"Il court chaque matin.","He runs every morning."),
+mkV(45,"Ouvrir","to open",false,"-ir",["ouvre","ouvres","ouvre","ouvrons","ouvrez","ouvrent"],["ai ouvert","as ouvert","a ouvert","avons ouvert","avez ouvert","ont ouvert"],["ouvrais","ouvrais","ouvrait","ouvrions","ouvriez","ouvraient"],["ouvrirai","ouvriras","ouvrira","ouvrirons","ouvrirez","ouvriront"],["ouvrirais","ouvrirais","ouvrirait","ouvririons","ouvririez","ouvriraient"],["ouvre","ouvres","ouvre","ouvrions","ouvriez","ouvrent"],"Il ouvre la fenêtre.","He opens the window."),
+mkV(46,"Répondre","to answer",false,"-re",["réponds","réponds","répond","répondons","répondez","répondent"],["ai répondu","as répondu","a répondu","avons répondu","avez répondu","ont répondu"],["répondais","répondais","répondait","répondions","répondiez","répondaient"],["répondrai","répondras","répondra","répondrons","répondrez","répondront"],["répondrais","répondrais","répondrait","répondrions","répondriez","répondraient"],["réponde","répondes","réponde","répondions","répondiez","répondent"],"Elle répond aux messages.","She replies to messages."),
+mkV(47,"Perdre","to lose",false,"-re",["perds","perds","perd","perdons","perdez","perdent"],["ai perdu","as perdu","a perdu","avons perdu","avez perdu","ont perdu"],["perdais","perdais","perdait","perdions","perdiez","perdaient"],["perdrai","perdras","perdra","perdrons","perdrez","perdront"],["perdrais","perdrais","perdrait","perdrions","perdriez","perdraient"],["perde","perdes","perde","perdions","perdiez","perdent"],"Il perd toujours ses affaires.","He always loses his things."),
+mkV(48,"Rendre","to give back",false,"-re",["rends","rends","rend","rendons","rendez","rendent"],["ai rendu","as rendu","a rendu","avons rendu","avez rendu","ont rendu"],["rendais","rendais","rendait","rendions","rendiez","rendaient"],["rendrai","rendras","rendra","rendrons","rendrez","rendront"],["rendrais","rendrais","rendrait","rendrions","rendriez","rendraient"],["rende","rendes","rende","rendions","rendiez","rendent"],"Elle rend le livre.","She returns the book."),
+mkV(49,"Jouer","to play",false,"-er",["joue","joues","joue","jouons","jouez","jouent"],["ai joué","as joué","a joué","avons joué","avez joué","ont joué"],["jouais","jouais","jouait","jouions","jouiez","jouaient"],["jouerai","joueras","jouera","jouerons","jouerez","joueront"],["jouerais","jouerais","jouerait","jouerions","joueriez","joueraient"],["joue","joues","joue","jouions","jouiez","jouent"],"Les enfants jouent dehors.","The children play outside."),
+mkV(50,"Écouter","to listen",false,"-er",["écoute","écoutes","écoute","écoutons","écoutez","écoutent"],["ai écouté","as écouté","a écouté","avons écouté","avez écouté","ont écouté"],["écoutais","écoutais","écoutait","écoutions","écoutiez","écoutaient"],["écouterai","écouteras","écoutera","écouterons","écouterez","écouteront"],["écouterais","écouterais","écouterait","écouterions","écouteriez","écouteraient"],["écoute","écoutes","écoute","écoutions","écoutiez","écoutent"],"J'écoute de la musique.","I listen to music."),
+mkV(51,"Regarder","to watch/look at",false,"-er",["regarde","regardes","regarde","regardons","regardez","regardent"],["ai regardé","as regardé","a regardé","avons regardé","avez regardé","ont regardé"],["regardais","regardais","regardait","regardions","regardiez","regardaient"],["regarderai","regarderas","regardera","regarderons","regarderez","regarderont"],["regarderais","regarderais","regarderait","regarderions","regarderiez","regarderaient"],["regarde","regardes","regarde","regardions","regardiez","regardent"],"Nous regardons un film.","We watch a movie."),
+mkV(52,"Sentir","to feel/smell",false,"-ir",["sens","sens","sent","sentons","sentez","sentent"],["ai senti","as senti","a senti","avons senti","avez senti","ont senti"],["sentais","sentais","sentait","sentions","sentiez","sentaient"],["sentirai","sentiras","sentira","sentirons","sentirez","sentiront"],["sentirais","sentirais","sentirait","sentirions","sentiriez","sentiraient"],["sente","sentes","sente","sentions","sentiez","sentent"],"Ces fleurs sentent bon.","These flowers smell nice."),
+mkV(53,"Tenir","to hold",false,"-ir",["tiens","tiens","tient","tenons","tenez","tiennent"],["ai tenu","as tenu","a tenu","avons tenu","avez tenu","ont tenu"],["tenais","tenais","tenait","tenions","teniez","tenaient"],["tiendrai","tiendras","tiendra","tiendrons","tiendrez","tiendront"],["tiendrais","tiendrais","tiendrait","tiendrions","tiendriez","tiendraient"],["tienne","tiennes","tienne","tenions","teniez","tiennent"],"Je tiens la porte.","I hold the door."),
+mkV(54,"Revenir","to come back",false,"-ir",["reviens","reviens","revient","revenons","revenez","reviennent"],["suis revenu(e)","es revenu(e)","est revenu(e)","sommes revenu(e)s","êtes revenu(e)s","sont revenu(e)s"],["revenais","revenais","revenait","revenions","reveniez","revenaient"],["reviendrai","reviendras","reviendra","reviendrons","reviendrez","reviendront"],["reviendrais","reviendrais","reviendrait","reviendrions","reviendriez","reviendraient"],["revienne","reviennes","revienne","revenions","reveniez","reviennent"],"Il revient demain.","He comes back tomorrow."),
+mkV(55,"Suivre","to follow",false,"-re",["suis","suis","suit","suivons","suivez","suivent"],["ai suivi","as suivi","a suivi","avons suivi","avez suivi","ont suivi"],["suivais","suivais","suivait","suivions","suiviez","suivaient"],["suivrai","suivras","suivra","suivrons","suivrez","suivront"],["suivrais","suivrais","suivrait","suivrions","suivriez","suivraient"],["suive","suives","suive","suivions","suiviez","suivent"],"Suivez-moi, s'il vous plaît.","Follow me, please."),
+mkV(56,"Recevoir","to receive",false,"-re",["reçois","reçois","reçoit","recevons","recevez","reçoivent"],["ai reçu","as reçu","a reçu","avons reçu","avez reçu","ont reçu"],["recevais","recevais","recevait","recevions","receviez","recevaient"],["recevrai","recevras","recevra","recevrons","recevrez","recevront"],["recevrais","recevrais","recevrait","recevrions","recevriez","recevraient"],["reçoive","reçoives","reçoive","recevions","receviez","reçoivent"],"Je reçois un colis.","I receive a package."),
+mkV(57,"Croire","to believe",false,"-re",["crois","crois","croit","croyons","croyez","croient"],["ai cru","as cru","a cru","avons cru","avez cru","ont cru"],["croyais","croyais","croyait","croyions","croyiez","croyaient"],["croirai","croiras","croira","croirons","croirez","croiront"],["croirais","croirais","croirait","croirions","croiriez","croiraient"],["croie","croies","croie","croyions","croyiez","croient"],"Elle croit en ses rêves.","She believes in her dreams."),
+mkV(58,"Rire","to laugh",false,"-re",["ris","ris","rit","rions","riez","rient"],["ai ri","as ri","a ri","avons ri","avez ri","ont ri"],["riais","riais","riait","riions","riiez","riaient"],["rirai","riras","rira","rirons","rirez","riront"],["rirais","rirais","rirait","ririons","ririez","riraient"],["rie","ries","rie","riions","riiez","rient"],"Nous rions ensemble.","We laugh together."),
+mkV(59,"Vivre","to live",false,"-re",["vis","vis","vit","vivons","vivez","vivent"],["ai vécu","as vécu","a vécu","avons vécu","avez vécu","ont vécu"],["vivais","vivais","vivait","vivions","viviez","vivaient"],["vivrai","vivras","vivra","vivrons","vivrez","vivront"],["vivrais","vivrais","vivrait","vivrions","vivriez","vivraient"],["vive","vives","vive","vivions","viviez","vivent"],"Ils vivent à Paris.","They live in Paris."),
+mkV(60,"Conduire","to drive",false,"-re",["conduis","conduis","conduit","conduisons","conduisez","conduisent"],["ai conduit","as conduit","a conduit","avons conduit","avez conduit","ont conduit"],["conduisais","conduisais","conduisait","conduisions","conduisiez","conduisaient"],["conduirai","conduiras","conduira","conduirons","conduirez","conduiront"],["conduirais","conduirais","conduirait","conduirions","conduiriez","conduiraient"],["conduise","conduises","conduise","conduisions","conduisiez","conduisent"],"Il conduit prudemment.","He drives carefully."),
+mkV(61,"Construire","to build",false,"-re",["construis","construis","construit","construisons","construisez","construisent"],["ai construit","as construit","a construit","avons construit","avez construit","ont construit"],["construisais","construisais","construisait","construisions","construisiez","construisaient"],["construirai","construiras","construira","construirons","construirez","construiront"],["construirais","construirais","construirait","construirions","construiriez","construiraient"],["construise","construises","construise","construisions","construisiez","construisent"],"Ils construisent une maison.","They build a house."),
+mkV(62,"Permettre","to allow",false,"-re",["permets","permets","permet","permettons","permettez","permettent"],["ai permis","as permis","a permis","avons permis","avez permis","ont permis"],["permettais","permettais","permettait","permettions","permettiez","permettaient"],["permettrai","permettras","permettra","permettrons","permettrez","permettront"],["permettrais","permettrais","permettrait","permettrions","permettriez","permettraient"],["permette","permettes","permette","permettions","permettiez","permettent"],"Permettez-moi de vous aider.","Allow me to help you."),
+mkV(63,"Commencer","to begin",false,"-er",["commence","commences","commence","commençons","commencez","commencent"],["ai commencé","as commencé","a commencé","avons commencé","avez commencé","ont commencé"],["commençais","commençais","commençait","commencions","commenciez","commençaient"],["commencerai","commenceras","commencera","commencerons","commencerez","commenceront"],["commencerais","commencerais","commencerait","commencerions","commenceriez","commenceraient"],["commence","commences","commence","commencions","commenciez","commencent"],"Le film commence à vingt heures.","The film starts at 8."),
+mkV(64,"Terminer","to finish",false,"-er",["termine","termines","termine","terminons","terminez","terminent"],["ai terminé","as terminé","a terminé","avons terminé","avez terminé","ont terminé"],["terminais","terminais","terminait","terminions","terminiez","terminaient"],["terminerai","termineras","terminera","terminerons","terminerez","termineront"],["terminerais","terminerais","terminerait","terminerions","termineriez","termineraient"],["termine","termines","termine","terminions","terminiez","terminent"],"Elle termine sa thèse.","She finishes her thesis."),
+mkV(65,"Changer","to change",false,"-er",["change","changes","change","changeons","changez","changent"],["ai changé","as changé","a changé","avons changé","avez changé","ont changé"],["changeais","changeais","changeait","changions","changiez","changeaient"],["changerai","changeras","changera","changerons","changerez","changeront"],["changerais","changerais","changerait","changerions","changeriez","changeraient"],["change","changes","change","changions","changiez","changent"],"Les saisons changent.","The seasons change."),
+mkV(66,"Essayer","to try",false,"-er",["essaie","essaies","essaie","essayons","essayez","essaient"],["ai essayé","as essayé","a essayé","avons essayé","avez essayé","ont essayé"],["essayais","essayais","essayait","essayions","essayiez","essayaient"],["essaierai","essaieras","essaiera","essaierons","essaierez","essaieront"],["essaierais","essaierais","essaierait","essaierions","essaieriez","essaieraient"],["essaie","essaies","essaie","essayions","essayiez","essaient"],"Essaie ce restaurant.","Try this restaurant."),
+mkV(67,"Utiliser","to use",false,"-er",["utilise","utilises","utilise","utilisons","utilisez","utilisent"],["ai utilisé","as utilisé","a utilisé","avons utilisé","avez utilisé","ont utilisé"],["utilisais","utilisais","utilisait","utilisions","utilisiez","utilisaient"],["utiliserai","utiliseras","utilisera","utiliserons","utiliserez","utiliseront"],["utiliserais","utiliserais","utiliserait","utiliserions","utiliseriez","utiliseraient"],["utilise","utilises","utilise","utilisions","utilisiez","utilisent"],"J'utilise un dictionnaire.","I use a dictionary."),
+mkV(68,"Aider","to help",false,"-er",["aide","aides","aide","aidons","aidez","aident"],["ai aidé","as aidé","a aidé","avons aidé","avez aidé","ont aidé"],["aidais","aidais","aidait","aidions","aidiez","aidaient"],["aiderai","aideras","aidera","aiderons","aiderez","aideront"],["aiderais","aiderais","aiderait","aiderions","aideriez","aideraient"],["aide","aides","aide","aidions","aidiez","aident"],"Nous aidons nos voisins.","We help our neighbours."),
+mkV(69,"Garder","to keep",false,"-er",["garde","gardes","garde","gardons","gardez","gardent"],["ai gardé","as gardé","a gardé","avons gardé","avez gardé","ont gardé"],["gardais","gardais","gardait","gardions","gardiez","gardaient"],["garderai","garderas","gardera","garderons","garderez","garderont"],["garderais","garderais","garderait","garderions","garderiez","garderaient"],["garde","gardes","garde","gardions","gardiez","gardent"],"Garde ce secret.","Keep this secret."),
+mkV(70,"Laisser","to leave/let",false,"-er",["laisse","laisses","laisse","laissons","laissez","laissent"],["ai laissé","as laissé","a laissé","avons laissé","avez laissé","ont laissé"],["laissais","laissais","laissait","laissions","laissiez","laissaient"],["laisserai","laisseras","laissera","laisserons","laisserez","laisseront"],["laisserais","laisserais","laisserait","laisserions","laisseriez","laisseraient"],["laisse","laisses","laisse","laissions","laissiez","laissent"],"Laisse-moi tranquille.","Leave me alone."),
+mkV(71,"Payer","to pay",false,"-er",["paie","paies","paie","payons","payez","paient"],["ai payé","as payé","a payé","avons payé","avez payé","ont payé"],["payais","payais","payait","payions","payiez","payaient"],["paierai","paieras","paiera","paierons","paierez","paieront"],["paierais","paierais","paierait","paierions","paieriez","paieraient"],["paie","paies","paie","payions","payiez","paient"],"Je paie par carte.","I pay by card."),
+mkV(72,"Oublier","to forget",false,"-er",["oublie","oublies","oublie","oublions","oubliez","oublient"],["ai oublié","as oublié","a oublié","avons oublié","avez oublié","ont oublié"],["oubliais","oubliais","oubliait","oubliions","oubliiez","oubliaient"],["oublierai","oublieras","oubliera","oublierons","oublierez","oublieront"],["oublierais","oublierais","oublierait","oublierions","oublieriez","oublieraient"],["oublie","oublies","oublie","oubliions","oubliiez","oublient"],"N'oublie pas ton parapluie!","Don't forget your umbrella!"),
+mkV(73,"Monter","to go up",false,"-er",["monte","montes","monte","montons","montez","montent"],["suis monté(e)","es monté(e)","est monté(e)","sommes monté(e)s","êtes monté(e)s","sont monté(e)s"],["montais","montais","montait","montions","montiez","montaient"],["monterai","monteras","montera","monterons","monterez","monteront"],["monterais","monterais","monterait","monterions","monteriez","monteraient"],["monte","montes","monte","montions","montiez","montent"],"Elle monte les escaliers.","She goes up the stairs."),
+mkV(74,"Descendre","to go down",false,"-re",["descends","descends","descend","descendons","descendez","descendent"],["suis descendu(e)","es descendu(e)","est descendu(e)","sommes descendu(e)s","êtes descendu(e)s","sont descendu(e)s"],["descendais","descendais","descendait","descendions","descendiez","descendaient"],["descendrai","descendras","descendra","descendrons","descendrez","descendront"],["descendrais","descendrais","descendrait","descendrions","descendriez","descendraient"],["descende","descendes","descende","descendions","descendiez","descendent"],"Descendez à la prochaine station.","Get off at the next stop."),
+mkV(75,"Rencontrer","to meet",false,"-er",["rencontre","rencontres","rencontre","rencontrons","rencontrez","rencontrent"],["ai rencontré","as rencontré","a rencontré","avons rencontré","avez rencontré","ont rencontré"],["rencontrais","rencontrais","rencontrait","rencontrions","rencontriez","rencontraient"],["rencontrerai","rencontreras","rencontrera","rencontrerons","rencontrerez","rencontreront"],["rencontrerais","rencontrerais","rencontrerait","rencontrerions","rencontreriez","rencontreraient"],["rencontre","rencontres","rencontre","rencontrions","rencontriez","rencontrent"],"Nous rencontrons nos amis.","We meet our friends."),
+mkV(76,"Nettoyer","to clean",false,"-er",["nettoie","nettoies","nettoie","nettoyons","nettoyez","nettoient"],["ai nettoyé","as nettoyé","a nettoyé","avons nettoyé","avez nettoyé","ont nettoyé"],["nettoyais","nettoyais","nettoyait","nettoyions","nettoyiez","nettoyaient"],["nettoierai","nettoieras","nettoiera","nettoierons","nettoierez","nettoieront"],["nettoierais","nettoierais","nettoierait","nettoierions","nettoieriez","nettoieraient"],["nettoie","nettoies","nettoie","nettoyions","nettoyiez","nettoient"],"Je nettoie la maison.","I clean the house."),
+mkV(77,"Cuisiner","to cook",false,"-er",["cuisine","cuisines","cuisine","cuisinons","cuisinez","cuisinent"],["ai cuisiné","as cuisiné","a cuisiné","avons cuisiné","avez cuisiné","ont cuisiné"],["cuisinais","cuisinais","cuisinait","cuisinions","cuisiniez","cuisinaient"],["cuisinerai","cuisineras","cuisinera","cuisinerons","cuisinerez","cuisineront"],["cuisinerais","cuisinerais","cuisinerait","cuisinerions","cuisineriez","cuisineraient"],["cuisine","cuisines","cuisine","cuisinions","cuisiniez","cuisinent"],"Il cuisine un repas délicieux.","He cooks a delicious meal."),
+mkV(78,"Réfléchir","to think/reflect",false,"-ir",["réfléchis","réfléchis","réfléchit","réfléchissons","réfléchissez","réfléchissent"],["ai réfléchi","as réfléchi","a réfléchi","avons réfléchi","avez réfléchi","ont réfléchi"],["réfléchissais","réfléchissais","réfléchissait","réfléchissions","réfléchissiez","réfléchissaient"],["réfléchirai","réfléchiras","réfléchira","réfléchirons","réfléchirez","réfléchiront"],["réfléchirais","réfléchirais","réfléchirait","réfléchirions","réfléchiriez","réfléchiraient"],["réfléchisse","réfléchisses","réfléchisse","réfléchissions","réfléchissiez","réfléchissent"],"Réfléchis avant de décider.","Think before deciding."),
+mkV(79,"Choisir","to choose",false,"-ir",["choisis","choisis","choisit","choisissons","choisissez","choisissent"],["ai choisi","as choisi","a choisi","avons choisi","avez choisi","ont choisi"],["choisissais","choisissais","choisissait","choisissions","choisissiez","choisissaient"],["choisirai","choisiras","choisira","choisirons","choisirez","choisiront"],["choisirais","choisirais","choisirait","choisirions","choisiriez","choisiraient"],["choisisse","choisisses","choisisse","choisissions","choisissiez","choisissent"],"Choisissez un plat.","Choose a dish."),
+mkV(80,"Dormir","to sleep",false,"-ir",["dors","dors","dort","dormons","dormez","dorment"],["ai dormi","as dormi","a dormi","avons dormi","avez dormi","ont dormi"],["dormais","dormais","dormait","dormions","dormiez","dormaient"],["dormirai","dormiras","dormira","dormirons","dormirez","dormiront"],["dormirais","dormirais","dormirait","dormirions","dormiriez","dormiraient"],["dorme","dormes","dorme","dormions","dormiez","dorment"],"Les enfants dorment bien.","The children sleep well."),
+mkV(81,"Se lever","to get up","reflexive","reflexive",["me lève","te lèves","se lève","nous levons","vous levez","se lèvent"],["me suis levé(e)","t'es levé(e)","s'est levé(e)","nous sommes levé(e)s","vous êtes levé(e)s","se sont levé(e)s"],["me levais","te levais","se levait","nous levions","vous leviez","se levaient"],["me lèverai","te lèveras","se lèvera","nous lèverons","vous lèverez","se lèveront"],["me lèverais","te lèverais","se lèverait","nous lèverions","vous lèveriez","se lèveraient"],["me lève","te lèves","se lève","nous levions","vous leviez","se lèvent"],"Je me lève à sept heures.","I get up at seven."),
+mkV(82,"Se coucher","to go to bed",false,"reflexive",["me couche","te couches","se couche","nous couchons","vous couchez","se couchent"],["me suis couché(e)","t'es couché(e)","s'est couché(e)","nous sommes couché(e)s","vous êtes couché(e)s","se sont couché(e)s"],["me couchais","te couchais","se couchait","nous couchions","vous couchiez","se couchaient"],["me coucherai","te coucheras","se couchera","nous coucherons","vous coucherez","se coucheront"],["me coucherais","te coucherais","se coucherait","nous coucherions","vous coucheriez","se coucheraient"],["me couche","te couches","se couche","nous couchions","vous couchiez","se couchent"],"Je me couche à vingt-deux heures.","I go to bed at ten."),
+mkV(83,"S'habiller","to get dressed",false,"reflexive",["m'habille","t'habilles","s'habille","nous habillons","vous habillez","s'habillent"],["me suis habillé(e)","t'es habillé(e)","s'est habillé(e)","nous sommes habillé(e)s","vous êtes habillé(e)s","se sont habillé(e)s"],["m'habillais","t'habillais","s'habillait","nous habillions","vous habilliez","s'habillaient"],["m'habillerai","t'habilleras","s'habillera","nous habillerons","vous habillerez","s'habilleront"],["m'habillerais","t'habillerais","s'habillerait","nous habillerions","vous habilleriez","s'habilleraient"],["m'habille","t'habilles","s'habille","nous habillions","vous habilliez","s'habillent"],"Elle s'habille rapidement.","She gets dressed quickly."),
+mkV(84,"Se souvenir","to remember",false,"reflexive",["me souviens","te souviens","se souvient","nous souvenons","vous souvenez","se souviennent"],["me suis souvenu(e)","t'es souvenu(e)","s'est souvenu(e)","nous sommes souvenu(e)s","vous êtes souvenu(e)s","se sont souvenu(e)s"],["me souvenais","te souvenais","se souvenait","nous souvenions","vous souveniez","se souvenaient"],["me souviendrai","te souviendras","se souviendra","nous souviendrons","vous souviendrez","se souviendront"],["me souviendrais","te souviendrais","se souviendrait","nous souviendrions","vous souviendriez","se souviendraient"],["me souvienne","te souviennes","se souvienne","nous souvenions","vous souveniez","se souviennent"],"Je me souviens de cette chanson.","I remember this song."),
+mkV(85,"S'amuser","to have fun",false,"reflexive",["m'amuse","t'amuses","s'amuse","nous amusons","vous amusez","s'amusent"],["me suis amusé(e)","t'es amusé(e)","s'est amusé(e)","nous sommes amusé(e)s","vous êtes amusé(e)s","se sont amusé(e)s"],["m'amusais","t'amusais","s'amusait","nous amusions","vous amusiez","s'amusaient"],["m'amuserai","t'amuseras","s'amusera","nous amuserons","vous amuserez","s'amuseront"],["m'amuserais","t'amuserais","s'amuserait","nous amuserions","vous amuseriez","s'amuseraient"],["m'amuse","t'amuses","s'amuse","nous amusions","vous amusiez","s'amusent"],"Les enfants s'amusent.","The children are having fun."),
+mkV(86,"Se rappeler","to recall",false,"reflexive",["me rappelle","te rappelles","se rappelle","nous rappelons","vous rappelez","se rappellent"],["me suis rappelé(e)","t'es rappelé(e)","s'est rappelé(e)","nous sommes rappelé(e)s","vous êtes rappelé(e)s","se sont rappelé(e)s"],["me rappelais","te rappelais","se rappelait","nous rappelions","vous rappeliez","se rappelaient"],["me rappellerai","te rappelleras","se rappellera","nous rappellerons","vous rappellerez","se rappelleront"],["me rappellerais","te rappellerais","se rappellerait","nous rappellerions","vous rappelleriez","se rappelleraient"],["me rappelle","te rappelles","se rappelle","nous rappelions","vous rappeliez","se rappellent"],"Tu te rappelles notre rencontre?","Do you remember our meeting?"),
+mkV(87,"Pleurer","to cry",false,"-er",["pleure","pleures","pleure","pleurons","pleurez","pleurent"],["ai pleuré","as pleuré","a pleuré","avons pleuré","avez pleuré","ont pleuré"],["pleurais","pleurais","pleurait","pleurions","pleuriez","pleuraient"],["pleurerai","pleureras","pleurera","pleurerons","pleurerez","pleureront"],["pleurerais","pleurerais","pleurerait","pleurerions","pleureriez","pleureraient"],["pleure","pleures","pleure","pleurions","pleuriez","pleurent"],"Il pleure en regardant ce film.","He cries watching the film."),
+mkV(88,"Crier","to shout",false,"-er",["crie","cries","crie","crions","criez","crient"],["ai crié","as crié","a crié","avons crié","avez crié","ont crié"],["criais","criais","criait","criions","criiez","criaient"],["crierai","crieras","criera","crierons","crierez","crieront"],["crierais","crierais","crierait","crierions","crieriez","crieraient"],["crie","cries","crie","criions","criiez","crient"],"Ne crie pas!","Don't shout!"),
+mkV(89,"Apporter","to bring",false,"-er",["apporte","apportes","apporte","apportons","apportez","apportent"],["ai apporté","as apporté","a apporté","avons apporté","avez apporté","ont apporté"],["apportais","apportais","apportait","apportions","apportiez","apportaient"],["apporterai","apporteras","apportera","apporterons","apporterez","apporteront"],["apporterais","apporterais","apporterait","apporterions","apporteriez","apporteraient"],["apporte","apportes","apporte","apportions","apportiez","apportent"],"Apporte une bouteille de vin.","Bring a bottle of wine."),
+mkV(90,"Arrêter","to stop",false,"-er",["arrête","arrêtes","arrête","arrêtons","arrêtez","arrêtent"],["ai arrêté","as arrêté","a arrêté","avons arrêté","avez arrêté","ont arrêté"],["arrêtais","arrêtais","arrêtait","arrêtions","arrêtiez","arrêtaient"],["arrêterai","arrêteras","arrêtera","arrêterons","arrêterez","arrêteront"],["arrêterais","arrêterais","arrêterait","arrêterions","arrêteriez","arrêteraient"],["arrête","arrêtes","arrête","arrêtions","arrêtiez","arrêtent"],"Arrêtez!","Stop!"),
+mkV(91,"Marcher","to walk",false,"-er",["marche","marches","marche","marchons","marchez","marchent"],["ai marché","as marché","a marché","avons marché","avez marché","ont marché"],["marchais","marchais","marchait","marchions","marchiez","marchaient"],["marcherai","marcheras","marchera","marcherons","marcherez","marcheront"],["marcherais","marcherais","marcherait","marcherions","marcheriez","marcheraient"],["marche","marches","marche","marchions","marchiez","marchent"],"Nous marchons en forêt.","We walk in the forest."),
+mkV(92,"Nager","to swim",false,"-er",["nage","nages","nage","nageons","nagez","nagent"],["ai nagé","as nagé","a nagé","avons nagé","avez nagé","ont nagé"],["nageais","nageais","nageait","nagions","nagiez","nageaient"],["nagerai","nageras","nagera","nagerons","nagerez","nageront"],["nagerais","nagerais","nagerait","nagerions","nageriez","nageraient"],["nage","nages","nage","nagions","nagiez","nagent"],"Elle nage très bien.","She swims very well."),
+mkV(93,"Voyager","to travel",false,"-er",["voyage","voyages","voyage","voyageons","voyagez","voyagent"],["ai voyagé","as voyagé","a voyagé","avons voyagé","avez voyagé","ont voyagé"],["voyageais","voyageais","voyageait","voyagions","voyagiez","voyageaient"],["voyagerai","voyageras","voyagera","voyagerons","voyagerez","voyageront"],["voyagerais","voyagerais","voyagerait","voyagerions","voyageriez","voyageraient"],["voyage","voyages","voyage","voyagions","voyagiez","voyagent"],"J'aime voyager.","I like to travel."),
+mkV(94,"Danser","to dance",false,"-er",["danse","danses","danse","dansons","dansez","dansent"],["ai dansé","as dansé","a dansé","avons dansé","avez dansé","ont dansé"],["dansais","dansais","dansait","dansions","dansiez","dansaient"],["danserai","danseras","dansera","danserons","danserez","danseront"],["danserais","danserais","danserait","danserions","danseriez","danseraient"],["danse","danses","danse","dansions","dansiez","dansent"],"Nous dansons au bal.","We dance at the ball."),
+mkV(95,"Chanter","to sing",false,"-er",["chante","chantes","chante","chantons","chantez","chantent"],["ai chanté","as chanté","a chanté","avons chanté","avez chanté","ont chanté"],["chantais","chantais","chantait","chantions","chantiez","chantaient"],["chanterai","chanteras","chantera","chanterons","chanterez","chanteront"],["chanterais","chanterais","chanterait","chanterions","chanteriez","chanteraient"],["chante","chantes","chante","chantions","chantiez","chantent"],"Elle chante très bien.","She sings very well."),
+mkV(96,"Dessiner","to draw",false,"-er",["dessine","dessines","dessine","dessinons","dessinez","dessinent"],["ai dessiné","as dessiné","a dessiné","avons dessiné","avez dessiné","ont dessiné"],["dessinais","dessinais","dessinait","dessinions","dessiniez","dessinaient"],["dessinerai","dessineras","dessinera","dessinerons","dessinerez","dessineront"],["dessinerais","dessinerais","dessinerait","dessinerions","dessineriez","dessineraient"],["dessine","dessines","dessine","dessinions","dessiniez","dessinent"],"Il dessine un portrait.","He draws a portrait."),
+mkV(97,"Éteindre","to turn off",false,"-re",["éteins","éteins","éteint","éteignons","éteignez","éteignent"],["ai éteint","as éteint","a éteint","avons éteint","avez éteint","ont éteint"],["éteignais","éteignais","éteignait","éteignions","éteigniez","éteignaient"],["éteindrai","éteindras","éteindra","éteindrons","éteindrez","éteindront"],["éteindrais","éteindrais","éteindrait","éteindrions","éteindriez","éteindraient"],["éteigne","éteignes","éteigne","éteignions","éteigniez","éteignent"],"Éteins la lumière.","Turn off the light."),
+mkV(98,"Souffrir","to suffer",false,"-ir",["souffre","souffres","souffre","souffrons","souffrez","souffrent"],["ai souffert","as souffert","a souffert","avons souffert","avez souffert","ont souffert"],["souffrais","souffrais","souffrait","souffrions","souffriez","souffraient"],["souffrirai","souffriras","souffrira","souffrirons","souffrirez","souffriront"],["souffrirais","souffrirais","souffrirait","souffririons","souffririez","souffriraient"],["souffre","souffres","souffre","souffrions","souffriez","souffrent"],"Elle souffre d'un mal de tête.","She suffers from a headache."),
+mkV(99,"Adorer","to adore/love",false,"-er",["adore","adores","adore","adorons","adorez","adorent"],["ai adoré","as adoré","a adoré","avons adoré","avez adoré","ont adoré"],["adorais","adorais","adorait","adorions","adoriez","adoraient"],["adorerai","adoreras","adorera","adorerons","adorerez","adoreront"],["adorerais","adorerais","adorerait","adorerions","adoreriez","adoreraient"],["adore","adores","adore","adorions","adoriez","adorent"],"Nous adorons voyager.","We love travelling."),
+mkV(100,"Détester","to hate",false,"-er",["déteste","détestes","déteste","détestons","détestez","détestent"],["ai détesté","as détesté","a détesté","avons détesté","avez détesté","ont détesté"],["détestais","détestais","détestait","détestions","détestiez","détestaient"],["détesterai","détesteras","détestera","détesterons","détesterez","détesteront"],["détesterais","détesterais","détesterait","détesterions","détesteriez","détesteraient"],["déteste","détestes","déteste","détestions","détestiez","détestent"],"Je déteste faire la queue.","I hate waiting in line."),
+mkV(101,"Montrer","to show",false,"-er",["montre","montres","montre","montrons","montrez","montrent"],["ai montré","as montré","a montré","avons montré","avez montré","ont montré"],["montrais","montrais","montrait","montrions","montriez","montraient"],["montrerai","montreras","montrera","montrerons","montrerez","montreront"],["montrerais","montrerais","montrerait","montrerions","montreriez","montreraient"],["montre","montres","montre","montrions","montriez","montrent"],"Montre-moi ta chambre.","Show me your room."),
+mkV(102,"Expliquer","to explain",false,"-er",["explique","expliques","explique","expliquons","expliquez","expliquent"],["ai expliqué","as expliqué","a expliqué","avons expliqué","avez expliqué","ont expliqué"],["expliquais","expliquais","expliquait","expliquions","expliquiez","expliquaient"],["expliquerai","expliqueras","expliquera","expliquerons","expliquerez","expliqueront"],["expliquerais","expliquerais","expliquerait","expliquerions","expliqueriez","expliqueraient"],["explique","expliques","explique","expliquions","expliquiez","expliquent"],"Le professeur explique bien.","The teacher explains well."),
+mkV(103,"Décider","to decide",false,"-er",["décide","décides","décide","décidons","décidez","décident"],["ai décidé","as décidé","a décidé","avons décidé","avez décidé","ont décidé"],["décidais","décidais","décidait","décidions","décidiez","décidaient"],["déciderai","décideras","décidera","déciderons","déciderez","décideront"],["déciderais","déciderais","déciderait","déciderions","décideriez","décideraient"],["décide","décides","décide","décidions","décidiez","décident"],"Il faut décider maintenant.","We must decide now."),
+mkV(104,"Étudier","to study",false,"-er",["étudie","étudies","étudie","étudions","étudiez","étudient"],["ai étudié","as étudié","a étudié","avons étudié","avez étudié","ont étudié"],["étudiais","étudiais","étudiait","étudiions","étudiiez","étudiaient"],["étudierai","étudieras","étudiera","étudierons","étudierez","étudieront"],["étudierais","étudierais","étudierait","étudierions","étudieriez","étudieraient"],["étudie","étudies","étudie","étudiions","étudiiez","étudient"],"Nous étudions le français.","We study French."),
+mkV(105,"Fermer","to close",false,"-er",["ferme","fermes","ferme","fermons","fermez","ferment"],["ai fermé","as fermé","a fermé","avons fermé","avez fermé","ont fermé"],["fermais","fermais","fermait","fermions","fermiez","fermaient"],["fermerai","fermeras","fermera","fermerons","fermerez","fermeront"],["fermerais","fermerais","fermerait","fermerions","fermeriez","fermeraient"],["ferme","fermes","ferme","fermions","fermiez","ferment"],"Ferme la porte.","Close the door."),
+mkV(106,"Sauter","to jump",false,"-er",["saute","sautes","saute","sautons","sautez","sautent"],["ai sauté","as sauté","a sauté","avons sauté","avez sauté","ont sauté"],["sautais","sautais","sautait","sautions","sautiez","sautaient"],["sauterai","sauteras","sautera","sauterons","sauterez","sauteront"],["sauterais","sauterais","sauterait","sauterions","sauteriez","sauteraient"],["saute","sautes","saute","sautions","sautiez","sautent"],"Le chat saute sur le canapé.","The cat jumps on the sofa."),
+mkV(107,"Laver","to wash",false,"-er",["lave","laves","lave","lavons","lavez","lavent"],["ai lavé","as lavé","a lavé","avons lavé","avez lavé","ont lavé"],["lavais","lavais","lavait","lavions","laviez","lavaient"],["laverai","laveras","lavera","laverons","laverez","laveront"],["laverais","laverais","laverait","laverions","laveriez","laveraient"],["lave","laves","lave","lavions","laviez","lavent"],"Je lave la vaisselle.","I wash the dishes."),
+mkV(108,"Reconnaître","to recognize",false,"-re",["reconnais","reconnais","reconnaît","reconnaissons","reconnaissez","reconnaissent"],["ai reconnu","as reconnu","a reconnu","avons reconnu","avez reconnu","ont reconnu"],["reconnaissais","reconnaissais","reconnaissait","reconnaissions","reconnaissiez","reconnaissaient"],["reconnaîtrai","reconnaîtras","reconnaîtra","reconnaîtrons","reconnaîtrez","reconnaîtront"],["reconnaîtrais","reconnaîtrais","reconnaîtrait","reconnaîtrions","reconnaîtriez","reconnaîtraient"],["reconnaisse","reconnaisses","reconnaisse","reconnaissions","reconnaissiez","reconnaissent"],"Je reconnais sa voix.","I recognize his voice."),
+mkV(109,"Pleuvouir","to rain (il pleut)",false,"-re",["—","—","pleut","—","—","—"],["—","—","a plu","—","—","—"],["—","—","pleuvait","—","—","—"],["—","—","pleuvra","—","—","—"],["—","—","pleuvrait","—","—","—"],["—","—","pleuve","—","—","—"],"Il pleut aujourd'hui.","It is raining today."),
+mkV(110,"Neiger","to snow (il neige)",false,"-er",["—","—","neige","—","—","—"],["—","—","a neigé","—","—","—"],["—","—","neigeait","—","—","—"],["—","—","neigera","—","—","—"],["—","—","neigerait","—","—","—"],["—","—","neige","—","—","—"],"Il neige en hiver.","It snows in winter."),
+];
+
+// ── VOCAB DATA ──
+const VOCAB=[
+  {fr:"grand(e)",en:"big/tall",cat:"Adjectives",ex:"C'est un grand bâtiment."},
+  {fr:"petit(e)",en:"small/little",cat:"Adjectives",ex:"Elle a un petit chien."},
+  {fr:"beau/belle",en:"beautiful/handsome",cat:"Adjectives",ex:"C'est une belle journée."},
+  {fr:"bon(ne)",en:"good",cat:"Adjectives",ex:"Ce repas est très bon."},
+  {fr:"mauvais(e)",en:"bad",cat:"Adjectives",ex:"Le temps est mauvais."},
+  {fr:"nouveau/nouvelle",en:"new",cat:"Adjectives",ex:"J'ai un nouveau téléphone."},
+  {fr:"vieux/vieille",en:"old",cat:"Adjectives",ex:"C'est une vieille maison."},
+  {fr:"jeune",en:"young",cat:"Adjectives",ex:"Elle est très jeune."},
+  {fr:"chaud(e)",en:"hot/warm",cat:"Adjectives",ex:"Le café est chaud."},
+  {fr:"froid(e)",en:"cold",cat:"Adjectives",ex:"L'eau est froide."},
+  {fr:"facile",en:"easy",cat:"Adjectives",ex:"Cet exercice est facile."},
+  {fr:"difficile",en:"difficult",cat:"Adjectives",ex:"Ce problème est difficile."},
+  {fr:"rapide",en:"fast",cat:"Adjectives",ex:"Il est très rapide."},
+  {fr:"lent(e)",en:"slow",cat:"Adjectives",ex:"La tortue est lente."},
+  {fr:"heureux/heureuse",en:"happy",cat:"Adjectives",ex:"Je suis heureux."},
+  {fr:"triste",en:"sad",cat:"Adjectives",ex:"Elle est triste."},
+  {fr:"fatigué(e)",en:"tired",cat:"Adjectives",ex:"Je suis fatigué."},
+  {fr:"fort(e)",en:"strong",cat:"Adjectives",ex:"Il est fort."},
+  {fr:"propre",en:"clean",cat:"Adjectives",ex:"La maison est propre."},
+  {fr:"sale",en:"dirty",cat:"Adjectives",ex:"Ses mains sont sales."},
+  {fr:"la personne",en:"person",cat:"Nouns",ex:"C'est une bonne personne."},
+  {fr:"l'homme (m)",en:"man",cat:"Nouns",ex:"L'homme lit un livre."},
+  {fr:"la femme",en:"woman",cat:"Nouns",ex:"La femme sourit."},
+  {fr:"l'enfant (m/f)",en:"child",cat:"Nouns",ex:"L'enfant joue."},
+  {fr:"l'ami(e)",en:"friend",cat:"Nouns",ex:"Mon ami s'appelle Pierre."},
+  {fr:"la ville",en:"city",cat:"Nouns",ex:"Paris est une grande ville."},
+  {fr:"le pays",en:"country",cat:"Nouns",ex:"La France est mon pays."},
+  {fr:"la maison",en:"house/home",cat:"Nouns",ex:"Je rentre à la maison."},
+  {fr:"l'appartement (m)",en:"apartment",cat:"Nouns",ex:"J'habite dans un appartement."},
+  {fr:"le livre",en:"book",cat:"Nouns",ex:"Je lis un livre intéressant."},
+  {fr:"la voiture",en:"car",cat:"Nouns",ex:"Ma voiture est en panne."},
+  {fr:"le travail",en:"work/job",cat:"Nouns",ex:"Il cherche un travail."},
+  {fr:"le temps",en:"time/weather",cat:"Nouns",ex:"Je n'ai pas le temps."},
+  {fr:"l'argent (m)",en:"money",cat:"Nouns",ex:"Je n'ai pas d'argent."},
+  {fr:"le problème",en:"problem",cat:"Nouns",ex:"Il y a un problème."},
+  {fr:"la question",en:"question",cat:"Nouns",ex:"J'ai une question."},
+  {fr:"la réponse",en:"answer",cat:"Nouns",ex:"Quelle est la réponse?"},
+  {fr:"l'idée (f)",en:"idea",cat:"Nouns",ex:"C'est une bonne idée."},
+  {fr:"le monde",en:"world",cat:"Nouns",ex:"Le monde est grand."},
+  {fr:"la vie",en:"life",cat:"Nouns",ex:"La vie est belle."},
+  {fr:"très",en:"very",cat:"Adverbs",ex:"Il est très intelligent."},
+  {fr:"bien",en:"well",cat:"Adverbs",ex:"Tu parles bien français."},
+  {fr:"mal",en:"badly",cat:"Adverbs",ex:"Je dors mal."},
+  {fr:"beaucoup",en:"a lot",cat:"Adverbs",ex:"J'aime beaucoup le cinéma."},
+  {fr:"souvent",en:"often",cat:"Adverbs",ex:"Il vient souvent ici."},
+  {fr:"toujours",en:"always/still",cat:"Adverbs",ex:"Elle est toujours souriante."},
+  {fr:"jamais",en:"never",cat:"Adverbs",ex:"Je ne fume jamais."},
+  {fr:"maintenant",en:"now",cat:"Adverbs",ex:"Je dois partir maintenant."},
+  {fr:"bientôt",en:"soon",cat:"Adverbs",ex:"On se voit bientôt?"},
+  {fr:"déjà",en:"already",cat:"Adverbs",ex:"Tu as déjà mangé?"},
+  {fr:"encore",en:"still/again",cat:"Adverbs",ex:"Il pleut encore."},
+  {fr:"peut-être",en:"maybe",cat:"Adverbs",ex:"Peut-être demain."},
+  {fr:"vraiment",en:"really",cat:"Adverbs",ex:"C'est vraiment bien."},
+  {fr:"surtout",en:"especially",cat:"Adverbs",ex:"J'aime surtout le jazz."},
+  {fr:"et",en:"and",cat:"Connectors",ex:"Pain et beurre."},
+  {fr:"ou",en:"or",cat:"Connectors",ex:"Café ou thé?"},
+  {fr:"mais",en:"but",cat:"Connectors",ex:"Je veux venir, mais je suis malade."},
+  {fr:"parce que",en:"because",cat:"Connectors",ex:"Je reste parce qu'il pleut."},
+  {fr:"donc",en:"so/therefore",cat:"Connectors",ex:"Il est tard, donc je pars."},
+  {fr:"quand",en:"when",cat:"Connectors",ex:"Quand arrive-t-il?"},
+  {fr:"si",en:"if",cat:"Connectors",ex:"Si tu veux, on peut y aller."},
+  {fr:"que/qu'",en:"that/which",cat:"Connectors",ex:"Je pense que c'est vrai."},
+  {fr:"où",en:"where",cat:"Connectors",ex:"Où es-tu?"},
+  {fr:"comment",en:"how",cat:"Connectors",ex:"Comment vas-tu?"},
+  {fr:"pourquoi",en:"why",cat:"Connectors",ex:"Pourquoi pas?"},
+  {fr:"qui",en:"who/which",cat:"Connectors",ex:"Qui est là?"},
+  {fr:"combien",en:"how much/many",cat:"Connectors",ex:"C'est combien?"},
+];
+
+// ── PHRASES ──
+const PHRASES=[
+  // ── GREETINGS ──
+  {fr:"Bonjour!",en:"Hello! / Good morning!",cat:"Greetings"},
+  {fr:"Bonsoir!",en:"Good evening!",cat:"Greetings"},
+  {fr:"Bonne nuit!",en:"Good night!",cat:"Greetings"},
+  {fr:"Au revoir!",en:"Goodbye!",cat:"Greetings"},
+  {fr:"Salut!",en:"Hi! / Bye! (informal)",cat:"Greetings"},
+  {fr:"Coucou!",en:"Hey! (very informal, close friends)",cat:"Greetings"},
+  {fr:"Comment allez-vous?",en:"How are you? (formal)",cat:"Greetings"},
+  {fr:"Comment vas-tu?",en:"How are you? (informal)",cat:"Greetings"},
+  {fr:"Ça va?",en:"How's it going?",cat:"Greetings"},
+  {fr:"Ça va bien, merci.",en:"I'm doing well, thank you.",cat:"Greetings"},
+  {fr:"Pas mal, et toi?",en:"Not bad, and you?",cat:"Greetings"},
+  {fr:"Comme ci, comme ça.",en:"So-so.",cat:"Greetings"},
+  {fr:"Je m'appelle…",en:"My name is…",cat:"Greetings"},
+  {fr:"Je suis… (prénom).",en:"I am… (first name).",cat:"Greetings"},
+  {fr:"Enchanté(e).",en:"Nice to meet you.",cat:"Greetings"},
+  {fr:"Ravi(e) de vous rencontrer.",en:"Delighted to meet you. (formal)",cat:"Greetings"},
+  {fr:"À bientôt!",en:"See you soon!",cat:"Greetings"},
+  {fr:"À demain!",en:"See you tomorrow!",cat:"Greetings"},
+  {fr:"À tout à l'heure!",en:"See you later (today)!",cat:"Greetings"},
+  {fr:"À la prochaine!",en:"Until next time!",cat:"Greetings"},
+  {fr:"Bonne journée!",en:"Have a good day!",cat:"Greetings"},
+  {fr:"Bonne soirée!",en:"Have a good evening!",cat:"Greetings"},
+  {fr:"Bon week-end!",en:"Have a good weekend!",cat:"Greetings"},
+  {fr:"Tu habites où?",en:"Where do you live?",cat:"Greetings"},
+  {fr:"D'où viens-tu?",en:"Where are you from?",cat:"Greetings"},
+  {fr:"Je viens de…",en:"I come from…",cat:"Greetings"},
+  {fr:"Tu as quel âge?",en:"How old are you?",cat:"Greetings"},
+  {fr:"J'ai … ans.",en:"I am … years old.",cat:"Greetings"},
+  {fr:"Tu fais quoi dans la vie?",en:"What do you do for a living?",cat:"Greetings"},
+  {fr:"Je suis étudiant(e).",en:"I am a student.",cat:"Greetings"},
+  // ── POLITENESS ──
+  {fr:"Merci.",en:"Thank you.",cat:"Politeness"},
+  {fr:"Merci beaucoup.",en:"Thank you very much.",cat:"Politeness"},
+  {fr:"Merci infiniment.",en:"Thank you so much.",cat:"Politeness"},
+  {fr:"De rien.",en:"You're welcome.",cat:"Politeness"},
+  {fr:"Avec plaisir!",en:"With pleasure! / My pleasure!",cat:"Politeness"},
+  {fr:"Je vous en prie.",en:"You're welcome. (formal)",cat:"Politeness"},
+  {fr:"Il n'y a pas de quoi.",en:"Don't mention it.",cat:"Politeness"},
+  {fr:"S'il vous plaît.",en:"Please. (formal)",cat:"Politeness"},
+  {fr:"S'il te plaît.",en:"Please. (informal)",cat:"Politeness"},
+  {fr:"Excusez-moi.",en:"Excuse me. (formal)",cat:"Politeness"},
+  {fr:"Excuse-moi.",en:"Excuse me. (informal)",cat:"Politeness"},
+  {fr:"Pardon!",en:"Sorry! / Pardon?",cat:"Politeness"},
+  {fr:"Je suis désolé(e).",en:"I am sorry.",cat:"Politeness"},
+  {fr:"Toutes mes excuses.",en:"My sincerest apologies.",cat:"Politeness"},
+  {fr:"Pas de problème.",en:"No problem.",cat:"Politeness"},
+  {fr:"Ce n'est pas grave.",en:"It's not serious / No worries.",cat:"Politeness"},
+  {fr:"Bien sûr!",en:"Of course!",cat:"Politeness"},
+  {fr:"Absolument!",en:"Absolutely!",cat:"Politeness"},
+  {fr:"Certainement.",en:"Certainly.",cat:"Politeness"},
+  {fr:"D'accord.",en:"Okay / Agreed.",cat:"Politeness"},
+  {fr:"Entendu.",en:"Understood. / Agreed.",cat:"Politeness"},
+  {fr:"C'est gentil.",en:"That's kind of you.",cat:"Politeness"},
+  {fr:"Vous êtes très aimable.",en:"You are very kind. (formal)",cat:"Politeness"},
+  {fr:"Permettez-moi…",en:"Allow me… (formal)",cat:"Politeness"},
+  {fr:"Je vous en serais reconnaissant(e).",en:"I would be grateful. (formal)",cat:"Politeness"},
+  // ── TRAVEL ──
+  {fr:"Où sont les toilettes?",en:"Where is the bathroom?",cat:"Travel"},
+  {fr:"Où est la gare?",en:"Where is the train station?",cat:"Travel"},
+  {fr:"Où est l'aéroport?",en:"Where is the airport?",cat:"Travel"},
+  {fr:"Où est l'hôtel…?",en:"Where is the … hotel?",cat:"Travel"},
+  {fr:"Je voudrais un billet pour…",en:"I would like a ticket to…",cat:"Travel"},
+  {fr:"Un aller simple, s'il vous plaît.",en:"A one-way ticket, please.",cat:"Travel"},
+  {fr:"Un aller-retour, s'il vous plaît.",en:"A return ticket, please.",cat:"Travel"},
+  {fr:"À quelle heure part le train?",en:"What time does the train leave?",cat:"Travel"},
+  {fr:"À quelle heure arrive le vol?",en:"What time does the flight arrive?",cat:"Travel"},
+  {fr:"Le train a du retard.",en:"The train is delayed.",cat:"Travel"},
+  {fr:"Pouvez-vous m'aider?",en:"Can you help me?",cat:"Travel"},
+  {fr:"Je suis perdu(e).",en:"I am lost.",cat:"Travel"},
+  {fr:"C'est combien?",en:"How much is it?",cat:"Travel"},
+  {fr:"Où est…?",en:"Where is…?",cat:"Travel"},
+  {fr:"C'est loin d'ici?",en:"Is it far from here?",cat:"Travel"},
+  {fr:"Tournez à gauche.",en:"Turn left.",cat:"Travel"},
+  {fr:"Tournez à droite.",en:"Turn right.",cat:"Travel"},
+  {fr:"Allez tout droit.",en:"Go straight ahead.",cat:"Travel"},
+  {fr:"Prenez la première rue à gauche.",en:"Take the first street on the left.",cat:"Travel"},
+  {fr:"C'est en face.",en:"It's across the street.",cat:"Travel"},
+  {fr:"C'est à côté de…",en:"It's next to…",cat:"Travel"},
+  {fr:"Pouvez-vous appeler un taxi?",en:"Can you call a taxi?",cat:"Travel"},
+  {fr:"Conduisez-moi à cet hôtel.",en:"Take me to this hotel.",cat:"Travel"},
+  {fr:"Arrêtez-vous ici.",en:"Stop here.",cat:"Travel"},
+  {fr:"Avez-vous une chambre disponible?",en:"Do you have a room available?",cat:"Travel"},
+  {fr:"Je voudrais réserver une chambre.",en:"I would like to book a room.",cat:"Travel"},
+  {fr:"Pour combien de nuits?",en:"For how many nights?",cat:"Travel"},
+  {fr:"C'est pour deux personnes.",en:"It's for two people.",cat:"Travel"},
+  {fr:"Le petit-déjeuner est inclus?",en:"Is breakfast included?",cat:"Travel"},
+  {fr:"À quelle heure est le check-out?",en:"What time is check-out?",cat:"Travel"},
+  {fr:"J'ai perdu mon passeport.",en:"I lost my passport.",cat:"Travel"},
+  {fr:"On m'a volé mon sac.",en:"My bag was stolen.",cat:"Travel"},
+  {fr:"Appelez la police!",en:"Call the police!",cat:"Travel"},
+  {fr:"J'ai besoin d'aide.",en:"I need help.",cat:"Travel"},
+  // ── RESTAURANT ──
+  {fr:"L'addition, s'il vous plaît.",en:"The bill, please.",cat:"Restaurant"},
+  {fr:"Je voudrais réserver une table.",en:"I'd like to book a table.",cat:"Restaurant"},
+  {fr:"Une table pour deux, s'il vous plaît.",en:"A table for two, please.",cat:"Restaurant"},
+  {fr:"Avez-vous une table libre?",en:"Do you have a free table?",cat:"Restaurant"},
+  {fr:"Qu'est-ce que vous recommandez?",en:"What do you recommend?",cat:"Restaurant"},
+  {fr:"Quel est le plat du jour?",en:"What is today's special?",cat:"Restaurant"},
+  {fr:"Je voudrais…",en:"I would like…",cat:"Restaurant"},
+  {fr:"Je prendrai…",en:"I'll have…",cat:"Restaurant"},
+  {fr:"Je suis végétarien(ne).",en:"I am vegetarian.",cat:"Restaurant"},
+  {fr:"Je suis végétalien(ne).",en:"I am vegan.",cat:"Restaurant"},
+  {fr:"Je suis allergique à…",en:"I am allergic to…",cat:"Restaurant"},
+  {fr:"Sans gluten, s'il vous plaît.",en:"Gluten-free, please.",cat:"Restaurant"},
+  {fr:"C'était délicieux!",en:"That was delicious!",cat:"Restaurant"},
+  {fr:"Le service est compris?",en:"Is service included?",cat:"Restaurant"},
+  {fr:"On peut avoir la carte, s'il vous plaît?",en:"Can we have the menu, please?",cat:"Restaurant"},
+  {fr:"Quelle est la spécialité de la maison?",en:"What is the house specialty?",cat:"Restaurant"},
+  {fr:"Je voudrais de l'eau du robinet.",en:"I'd like tap water.",cat:"Restaurant"},
+  {fr:"Une carafe d'eau, s'il vous plaît.",en:"A jug of water, please.",cat:"Restaurant"},
+  {fr:"Bien cuit / À point / Saignant.",en:"Well done / Medium / Rare.",cat:"Restaurant"},
+  {fr:"C'est trop salé.",en:"It's too salty.",cat:"Restaurant"},
+  {fr:"C'est froid.",en:"It's cold.",cat:"Restaurant"},
+  {fr:"Je n'ai pas commandé ça.",en:"I didn't order this.",cat:"Restaurant"},
+  {fr:"L'addition est incorrecte.",en:"The bill is incorrect.",cat:"Restaurant"},
+  {fr:"On peut payer séparément?",en:"Can we pay separately?",cat:"Restaurant"},
+  {fr:"Gardez la monnaie.",en:"Keep the change.",cat:"Restaurant"},
+  // ── SHOPPING ──
+  {fr:"Vous avez ça en quelle taille?",en:"Do you have this in what size?",cat:"Shopping"},
+  {fr:"Vous avez ça en rouge?",en:"Do you have this in red?",cat:"Shopping"},
+  {fr:"C'est trop grand / trop petit.",en:"It's too big / too small.",cat:"Shopping"},
+  {fr:"Je fais du 38.",en:"I'm a size 38.",cat:"Shopping"},
+  {fr:"Je peux l'essayer?",en:"Can I try it on?",cat:"Shopping"},
+  {fr:"Où sont les cabines d'essayage?",en:"Where are the fitting rooms?",cat:"Shopping"},
+  {fr:"C'est combien?",en:"How much is it?",cat:"Shopping"},
+  {fr:"C'est trop cher.",en:"It's too expensive.",cat:"Shopping"},
+  {fr:"Vous pouvez faire un rabais?",en:"Can you give a discount?",cat:"Shopping"},
+  {fr:"Je vais le/la prendre.",en:"I'll take it.",cat:"Shopping"},
+  {fr:"Je paie par carte / en espèces.",en:"I pay by card / in cash.",cat:"Shopping"},
+  {fr:"Vous acceptez les cartes?",en:"Do you accept cards?",cat:"Shopping"},
+  {fr:"Je voudrais un reçu.",en:"I'd like a receipt.",cat:"Shopping"},
+  {fr:"Je voudrais le retourner.",en:"I'd like to return it.",cat:"Shopping"},
+  {fr:"Il y a un défaut.",en:"There is a defect.",cat:"Shopping"},
+  {fr:"Les soldes sont quand?",en:"When is the sale?",cat:"Shopping"},
+  {fr:"C'est en promotion?",en:"Is it on sale/promotion?",cat:"Shopping"},
+  {fr:"Vous avez quelque chose de moins cher?",en:"Do you have something cheaper?",cat:"Shopping"},
+  // ── HEALTH ──
+  {fr:"Je suis malade.",en:"I am sick.",cat:"Health"},
+  {fr:"J'ai mal à la tête.",en:"I have a headache.",cat:"Health"},
+  {fr:"J'ai mal au ventre.",en:"I have a stomach ache.",cat:"Health"},
+  {fr:"J'ai mal à la gorge.",en:"I have a sore throat.",cat:"Health"},
+  {fr:"J'ai de la fièvre.",en:"I have a fever.",cat:"Health"},
+  {fr:"Je me sens mal.",en:"I feel unwell.",cat:"Health"},
+  {fr:"J'ai du mal à respirer.",en:"I have trouble breathing.",cat:"Health"},
+  {fr:"Je suis blessé(e).",en:"I am injured.",cat:"Health"},
+  {fr:"Appelez le médecin!",en:"Call the doctor!",cat:"Health"},
+  {fr:"Appelez une ambulance!",en:"Call an ambulance!",cat:"Health"},
+  {fr:"Où est la pharmacie?",en:"Where is the pharmacy?",cat:"Health"},
+  {fr:"J'ai besoin d'un médicament.",en:"I need medicine.",cat:"Health"},
+  {fr:"J'ai une ordonnance.",en:"I have a prescription.",cat:"Health"},
+  {fr:"Je suis diabétique.",en:"I am diabetic.",cat:"Health"},
+  {fr:"Je prends des médicaments.",en:"I take medication.",cat:"Health"},
+  {fr:"J'ai une allergie aux arachides.",en:"I am allergic to peanuts.",cat:"Health"},
+  {fr:"Depuis quand avez-vous mal?",en:"How long have you been in pain?",cat:"Health"},
+  {fr:"Où avez-vous mal exactement?",en:"Where exactly does it hurt?",cat:"Health"},
+  {fr:"J'ai besoin d'aller aux urgences.",en:"I need to go to the emergency room.",cat:"Health"},
+  // ── LEARNING FRENCH ──
+  {fr:"Je parle un peu français.",en:"I speak a little French.",cat:"Learning"},
+  {fr:"Mon français n'est pas très bon.",en:"My French isn't very good.",cat:"Learning"},
+  {fr:"J'apprends le français.",en:"I'm learning French.",cat:"Learning"},
+  {fr:"Pouvez-vous parler plus lentement?",en:"Can you speak more slowly?",cat:"Learning"},
+  {fr:"Je ne comprends pas.",en:"I don't understand.",cat:"Learning"},
+  {fr:"Je n'ai pas compris.",en:"I didn't understand.",cat:"Learning"},
+  {fr:"Pouvez-vous répéter?",en:"Can you repeat that?",cat:"Learning"},
+  {fr:"Comment dit-on… en français?",en:"How do you say … in French?",cat:"Learning"},
+  {fr:"Qu'est-ce que ça veut dire?",en:"What does that mean?",cat:"Learning"},
+  {fr:"Comment ça s'écrit?",en:"How do you spell it?",cat:"Learning"},
+  {fr:"Vous parlez anglais?",en:"Do you speak English?",cat:"Learning"},
+  {fr:"Je comprends un peu.",en:"I understand a little.",cat:"Learning"},
+  {fr:"C'est correct?",en:"Is that correct?",cat:"Learning"},
+  {fr:"Pouvez-vous l'écrire?",en:"Can you write it down?",cat:"Learning"},
+  {fr:"Je dois pratiquer davantage.",en:"I need to practice more.",cat:"Learning"},
+  // ── PHONE / TECH ──
+  {fr:"Avez-vous le Wi-Fi?",en:"Do you have Wi-Fi?",cat:"Phone & Tech"},
+  {fr:"Quel est le mot de passe?",en:"What is the password?",cat:"Phone & Tech"},
+  {fr:"Mon téléphone est mort.",en:"My phone is dead.",cat:"Phone & Tech"},
+  {fr:"J'ai besoin de charger mon téléphone.",en:"I need to charge my phone.",cat:"Phone & Tech"},
+  {fr:"Pouvez-vous m'envoyer le lien?",en:"Can you send me the link?",cat:"Phone & Tech"},
+  {fr:"Je vous envoie un email.",en:"I'll send you an email.",cat:"Phone & Tech"},
+  {fr:"Quel est votre numéro?",en:"What is your number?",cat:"Phone & Tech"},
+  {fr:"Je vous rappelle.",en:"I'll call you back.",cat:"Phone & Tech"},
+  {fr:"Je suis en train de télécharger.",en:"I'm downloading.",cat:"Phone & Tech"},
+  {fr:"Le signal est mauvais.",en:"The signal is bad.",cat:"Phone & Tech"},
+  // ── WORK / BUSINESS ──
+  {fr:"J'ai rendez-vous à… heures.",en:"I have an appointment at… o'clock.",cat:"Work & Business"},
+  {fr:"Je suis en réunion.",en:"I am in a meeting.",cat:"Work & Business"},
+  {fr:"Pouvez-vous envoyer le dossier?",en:"Can you send the file?",cat:"Work & Business"},
+  {fr:"C'est urgent.",en:"It's urgent.",cat:"Work & Business"},
+  {fr:"Quelle est la date limite?",en:"What is the deadline?",cat:"Work & Business"},
+  {fr:"Je travaille à distance.",en:"I work remotely.",cat:"Work & Business"},
+  {fr:"Mon bureau est au… étage.",en:"My office is on the … floor.",cat:"Work & Business"},
+  {fr:"Pouvez-vous me mettre en contact avec…?",en:"Can you put me in touch with…?",cat:"Work & Business"},
+  {fr:"Je vous envoie le devis.",en:"I'll send you the quote.",cat:"Work & Business"},
+  {fr:"Nous sommes d'accord sur les termes.",en:"We agree on the terms.",cat:"Work & Business"},
+  // ── SMALL TALK ──
+  {fr:"Quel temps fait-il?",en:"What's the weather like?",cat:"Small Talk"},
+  {fr:"Il fait beau aujourd'hui!",en:"The weather is lovely today!",cat:"Small Talk"},
+  {fr:"Vous aimez la France?",en:"Do you like France?",cat:"Small Talk"},
+  {fr:"C'est la première fois que tu viens ici?",en:"Is this your first time here?",cat:"Small Talk"},
+  {fr:"Qu'est-ce que tu fais ce week-end?",en:"What are you doing this weekend?",cat:"Small Talk"},
+  {fr:"Tu aimes la musique?",en:"Do you like music?",cat:"Small Talk"},
+  {fr:"Quel est ton film préféré?",en:"What is your favourite film?",cat:"Small Talk"},
+  {fr:"Tu es marié(e)?",en:"Are you married?",cat:"Small Talk"},
+  {fr:"Tu as des enfants?",en:"Do you have children?",cat:"Small Talk"},
+  {fr:"Tu as des frères et sœurs?",en:"Do you have brothers or sisters?",cat:"Small Talk"},
+  {fr:"C'est sympa ici!",en:"It's nice here!",cat:"Small Talk"},
+  {fr:"Je suis d'accord avec toi.",en:"I agree with you.",cat:"Small Talk"},
+  {fr:"Tu as raison.",en:"You're right.",cat:"Small Talk"},
+  {fr:"Je ne suis pas d'accord.",en:"I disagree.",cat:"Small Talk"},
+  {fr:"C'est intéressant.",en:"That's interesting.",cat:"Small Talk"},
+  {fr:"Vraiment? C'est incroyable!",en:"Really? That's incredible!",cat:"Small Talk"},
+  {fr:"Quelle bonne nouvelle!",en:"What good news!",cat:"Small Talk"},
+  {fr:"C'est dommage.",en:"That's a shame / Too bad.",cat:"Small Talk"},
+  {fr:"Ça m'est égal.",en:"It doesn't matter to me.",cat:"Small Talk"},
+  {fr:"On verra.",en:"We'll see.",cat:"Small Talk"},
+  // ── CELEBRATIONS ──
+  {fr:"Bon anniversaire!",en:"Happy birthday!",cat:"Celebrations"},
+  {fr:"Joyeux Noël!",en:"Merry Christmas!",cat:"Celebrations"},
+  {fr:"Bonne année!",en:"Happy New Year!",cat:"Celebrations"},
+  {fr:"Joyeuses Pâques!",en:"Happy Easter!",cat:"Celebrations"},
+  {fr:"Félicitations!",en:"Congratulations!",cat:"Celebrations"},
+  {fr:"Santé!",en:"Cheers! / To your health!",cat:"Celebrations"},
+  {fr:"Bon voyage!",en:"Have a good trip!",cat:"Celebrations"},
+  {fr:"Bonne chance!",en:"Good luck!",cat:"Celebrations"},
+  {fr:"Bravo!",en:"Well done! / Bravo!",cat:"Celebrations"},
+  {fr:"Je suis fier(fière) de toi.",en:"I'm proud of you.",cat:"Celebrations"},
+  {fr:"C'est magnifique!",en:"It's magnificent!",cat:"Celebrations"},
+  {fr:"Quelle surprise!",en:"What a surprise!",cat:"Celebrations"},
+  {fr:"Je t'aime.",en:"I love you.",cat:"Celebrations"},
+  {fr:"Je t'adore.",en:"I adore you.",cat:"Celebrations"},
+  {fr:"Tu me manques.",en:"I miss you.",cat:"Celebrations"},
+  // ── EMERGENCIES ──
+  {fr:"Au secours!",en:"Help!",cat:"Emergencies"},
+  {fr:"Au feu!",en:"Fire!",cat:"Emergencies"},
+  {fr:"Appelez la police!",en:"Call the police!",cat:"Emergencies"},
+  {fr:"Appelez une ambulance!",en:"Call an ambulance!",cat:"Emergencies"},
+  {fr:"Il y a eu un accident.",en:"There has been an accident.",cat:"Emergencies"},
+  {fr:"Je suis blessé(e).",en:"I am injured.",cat:"Emergencies"},
+  {fr:"Quelqu'un a besoin d'aide!",en:"Someone needs help!",cat:"Emergencies"},
+  {fr:"C'est une urgence.",en:"It's an emergency.",cat:"Emergencies"},
+  {fr:"J'ai perdu mon portefeuille.",en:"I lost my wallet.",cat:"Emergencies"},
+  {fr:"On m'a volé.",en:"I was robbed.",cat:"Emergencies"},
+  {fr:"Je ne me souviens pas.",en:"I don't remember.",cat:"Emergencies"},
+  {fr:"Je veux parler à l'ambassade.",en:"I want to speak to the embassy.",cat:"Emergencies"},
+];
+
+// ── NUMBERS ──
+const NUMBERS=[
+  {n:0,fr:"zéro",pron:"zeh-ro"},{n:1,fr:"un / une",pron:"uh / ewn"},{n:2,fr:"deux",pron:"duh"},{n:3,fr:"trois",pron:"trwa"},{n:4,fr:"quatre",pron:"katr"},{n:5,fr:"cinq",pron:"sank"},{n:6,fr:"six",pron:"sees"},{n:7,fr:"sept",pron:"set"},{n:8,fr:"huit",pron:"weet"},{n:9,fr:"neuf",pron:"nuhf"},{n:10,fr:"dix",pron:"dees"},{n:11,fr:"onze",pron:"onz"},{n:12,fr:"douze",pron:"dooz"},{n:13,fr:"treize",pron:"trez"},{n:14,fr:"quatorze",pron:"ka-torz"},{n:15,fr:"quinze",pron:"kanz"},{n:16,fr:"seize",pron:"sez"},{n:17,fr:"dix-sept",pron:"dee-set"},{n:18,fr:"dix-huit",pron:"dee-zweet"},{n:19,fr:"dix-neuf",pron:"deez-nuhf"},{n:20,fr:"vingt",pron:"van"},{n:21,fr:"vingt et un",pron:"vant-ay-uh"},{n:22,fr:"vingt-deux",pron:"vant-duh"},{n:30,fr:"trente",pron:"tront"},{n:40,fr:"quarante",pron:"ka-ront"},{n:50,fr:"cinquante",pron:"san-kont"},{n:60,fr:"soixante",pron:"swa-sont"},{n:70,fr:"soixante-dix",pron:"swa-sont-dees"},{n:71,fr:"soixante et onze",pron:"swa-sont-ay-onz"},{n:80,fr:"quatre-vingts",pron:"katr-van"},{n:81,fr:"quatre-vingt-un",pron:"katr-van-uh"},{n:90,fr:"quatre-vingt-dix",pron:"katr-van-dees"},{n:91,fr:"quatre-vingt-onze",pron:"katr-van-onz"},{n:100,fr:"cent",pron:"son"},{n:101,fr:"cent un",pron:"son-uh"},{n:200,fr:"deux cents",pron:"duh-son"},{n:500,fr:"cinq cents",pron:"sank-son"},{n:1000,fr:"mille",pron:"meel"},{n:2000,fr:"deux mille",pron:"duh-meel"},{n:1000000,fr:"un million",pron:"uh-meel-yon"}
+];
+
+// ── COLORS ──
+const COLORS=[
+  {fr:"rouge",en:"red",hex:"#e74c3c",ex:"Une pomme rouge."},
+  {fr:"bleu(e)",en:"blue",hex:"#3498db",ex:"Le ciel est bleu."},
+  {fr:"vert(e)",en:"green",hex:"#27ae60",ex:"L'herbe est verte."},
+  {fr:"jaune",en:"yellow",hex:"#f39c12",ex:"Le soleil est jaune."},
+  {fr:"orange",en:"orange",hex:"#e67e22",ex:"Une orange… orange!"},
+  {fr:"violet(te)",en:"purple",hex:"#8e44ad",ex:"Elle porte une robe violette."},
+  {fr:"rose",en:"pink",hex:"#e91e8c",ex:"Les fleurs sont roses."},
+  {fr:"noir(e)",en:"black",hex:"#2c3e50",ex:"Un chat noir."},
+  {fr:"blanc(he)",en:"white",hex:"#bdc3c7",ex:"La neige est blanche."},
+  {fr:"gris(e)",en:"grey",hex:"#7f8c8d",ex:"Le ciel est gris."},
+  {fr:"marron/brun(e)",en:"brown",hex:"#795548",ex:"Ses yeux sont marron."},
+  {fr:"beige",en:"beige",hex:"#c8b89a",ex:"Un manteau beige."},
+  {fr:"doré(e)",en:"golden",hex:"#c9a96e",ex:"Une montre dorée."},
+  {fr:"argenté(e)",en:"silver",hex:"#a0a0a0",ex:"Une bague argentée."},
+  {fr:"turquoise",en:"turquoise",hex:"#1abc9c",ex:"La mer est turquoise."},
+  {fr:"bordeaux",en:"burgundy",hex:"#7b1c1c",ex:"Un vin bordeaux."},
+  {fr:"crème",en:"cream",hex:"#fffdd0",ex:"Un pull crème."},
+  {fr:"indigo",en:"indigo",hex:"#4b0082",ex:"Un ciel indigo."},
+];
+
+// ── DAYS & MONTHS ──
+const DAYS=[
+  {fr:"lundi",en:"Monday",cat:"Days",sub:"le lundi = on Mondays"},
+  {fr:"mardi",en:"Tuesday",cat:"Days",sub:""},
+  {fr:"mercredi",en:"Wednesday",cat:"Days",sub:""},
+  {fr:"jeudi",en:"Thursday",cat:"Days",sub:""},
+  {fr:"vendredi",en:"Friday",cat:"Days",sub:""},
+  {fr:"samedi",en:"Saturday",cat:"Days",sub:""},
+  {fr:"dimanche",en:"Sunday",cat:"Days",sub:""},
+  {fr:"janvier",en:"January",cat:"Months",sub:"en janvier"},
+  {fr:"février",en:"February",cat:"Months",sub:""},
+  {fr:"mars",en:"March",cat:"Months",sub:""},
+  {fr:"avril",en:"April",cat:"Months",sub:""},
+  {fr:"mai",en:"May",cat:"Months",sub:""},
+  {fr:"juin",en:"June",cat:"Months",sub:""},
+  {fr:"juillet",en:"July",cat:"Months",sub:"Bastille Day!"},
+  {fr:"août",en:"August",cat:"Months",sub:""},
+  {fr:"septembre",en:"September",cat:"Months",sub:""},
+  {fr:"octobre",en:"October",cat:"Months",sub:""},
+  {fr:"novembre",en:"November",cat:"Months",sub:""},
+  {fr:"décembre",en:"December",cat:"Months",sub:""},
+  {fr:"aujourd'hui",en:"today",cat:"Time",sub:""},
+  {fr:"demain",en:"tomorrow",cat:"Time",sub:""},
+  {fr:"hier",en:"yesterday",cat:"Time",sub:""},
+  {fr:"maintenant",en:"now",cat:"Time",sub:""},
+  {fr:"la semaine",en:"week",cat:"Time",sub:"cette semaine = this week"},
+  {fr:"le mois",en:"month",cat:"Time",sub:""},
+  {fr:"l'année (f)",en:"year",cat:"Time",sub:""},
+  {fr:"le matin",en:"morning",cat:"Time",sub:""},
+  {fr:"l'après-midi (m)",en:"afternoon",cat:"Time",sub:""},
+  {fr:"le soir",en:"evening",cat:"Time",sub:""},
+  {fr:"la nuit",en:"night",cat:"Time",sub:""},
+  {fr:"midi",en:"noon",cat:"Time",sub:"à midi = at noon"},
+  {fr:"minuit",en:"midnight",cat:"Time",sub:"à minuit = at midnight"},
+];
+
+// ── BODY ──
+const BODY=[
+  {fr:"la tête",en:"head",ex:"J'ai mal à la tête."},
+  {fr:"le visage",en:"face",ex:"Elle a un beau visage."},
+  {fr:"les yeux (m pl)",en:"eyes",ex:"Il a les yeux bleus."},
+  {fr:"le nez",en:"nose",ex:"J'ai le nez qui coule."},
+  {fr:"la bouche",en:"mouth",ex:"Ouvre la bouche."},
+  {fr:"les dents (f pl)",en:"teeth",ex:"Je me brosse les dents."},
+  {fr:"l'oreille (f)",en:"ear",ex:"J'ai mal à l'oreille."},
+  {fr:"les cheveux (m pl)",en:"hair",ex:"Elle a les cheveux longs."},
+  {fr:"le cou",en:"neck",ex:"J'ai mal au cou."},
+  {fr:"l'épaule (f)",en:"shoulder",ex:"Il a les épaules larges."},
+  {fr:"le bras",en:"arm",ex:"Il a cassé le bras."},
+  {fr:"la main",en:"hand",ex:"Donnez-moi la main."},
+  {fr:"le doigt",en:"finger",ex:"Elle porte une bague au doigt."},
+  {fr:"la poitrine",en:"chest",ex:"J'ai mal à la poitrine."},
+  {fr:"le ventre",en:"stomach",ex:"J'ai mal au ventre."},
+  {fr:"le dos",en:"back",ex:"J'ai mal au dos."},
+  {fr:"la jambe",en:"leg",ex:"Il a une jambe cassée."},
+  {fr:"le genou",en:"knee",ex:"Elle s'est blessée au genou."},
+  {fr:"le pied",en:"foot",ex:"J'ai mal au pied."},
+  {fr:"le cœur",en:"heart",ex:"Mon cœur bat vite."},
+  {fr:"les poumons (m pl)",en:"lungs",ex:"Il a des problèmes aux poumons."},
+  {fr:"le foie",en:"liver",ex:"Il a des problèmes de foie."},
+  {fr:"le sang",en:"blood",ex:"Elle donne son sang."},
+  {fr:"la peau",en:"skin",ex:"Sa peau est douce."},
+  {fr:"l'ongle (m)",en:"nail/fingernail",ex:"Elle a les ongles longs."},
+  {fr:"le pouce",en:"thumb",ex:"Il lève le pouce."},
+];
+
+// ── FOOD ──
+const FOOD=[
+  {fr:"le pain",en:"bread",cat:"Bakery",ex:"Une baguette de pain."},
+  {fr:"la baguette",en:"baguette",cat:"Bakery",ex:"J'achète une baguette."},
+  {fr:"le croissant",en:"croissant",cat:"Bakery",ex:"Un croissant au beurre."},
+  {fr:"le gâteau",en:"cake",cat:"Bakery",ex:"Ce gâteau est délicieux."},
+  {fr:"la tarte",en:"tart/pie",cat:"Bakery",ex:"Une tarte aux pommes."},
+  {fr:"le petit-déjeuner",en:"breakfast",cat:"Meals",ex:"Je prends le petit-déjeuner à sept heures."},
+  {fr:"le déjeuner",en:"lunch",cat:"Meals",ex:"On se retrouve pour le déjeuner?"},
+  {fr:"le dîner",en:"dinner",cat:"Meals",ex:"Le dîner est prêt."},
+  {fr:"le plat principal",en:"main course",cat:"Meals",ex:"Quel est le plat principal?"},
+  {fr:"le dessert",en:"dessert",cat:"Meals",ex:"Je veux un dessert."},
+  {fr:"le poulet",en:"chicken",cat:"Meat & Fish",ex:"J'aime le poulet rôti."},
+  {fr:"le bœuf",en:"beef",cat:"Meat & Fish",ex:"Un steak de bœuf."},
+  {fr:"le porc",en:"pork",cat:"Meat & Fish",ex:"Je ne mange pas de porc."},
+  {fr:"le poisson",en:"fish",cat:"Meat & Fish",ex:"Je mange du poisson le vendredi."},
+  {fr:"les fruits de mer (m pl)",en:"seafood",cat:"Meat & Fish",ex:"J'adore les fruits de mer."},
+  {fr:"l'agneau (m)",en:"lamb",cat:"Meat & Fish",ex:"Un gigot d'agneau."},
+  {fr:"les légumes (m pl)",en:"vegetables",cat:"Vegetables",ex:"Mange tes légumes!"},
+  {fr:"la tomate",en:"tomato",cat:"Vegetables",ex:"Une salade de tomates."},
+  {fr:"la salade",en:"salad/lettuce",cat:"Vegetables",ex:"Je voudrais une salade verte."},
+  {fr:"la carotte",en:"carrot",cat:"Vegetables",ex:"Des carottes râpées."},
+  {fr:"les pommes de terre (f pl)",en:"potatoes",cat:"Vegetables",ex:"Des pommes de terre frites."},
+  {fr:"l'oignon (m)",en:"onion",cat:"Vegetables",ex:"Un kilo d'oignons."},
+  {fr:"l'ail (m)",en:"garlic",cat:"Vegetables",ex:"Deux gousses d'ail."},
+  {fr:"l'eau (f)",en:"water",cat:"Drinks",ex:"Une carafe d'eau."},
+  {fr:"le café",en:"coffee",cat:"Drinks",ex:"Un café noir."},
+  {fr:"le thé",en:"tea",cat:"Drinks",ex:"Un thé au lait."},
+  {fr:"le lait",en:"milk",cat:"Drinks",ex:"Un verre de lait."},
+  {fr:"le jus d'orange",en:"orange juice",cat:"Drinks",ex:"Un jus d'orange frais."},
+  {fr:"le vin",en:"wine",cat:"Drinks",ex:"Un verre de vin rouge."},
+  {fr:"la bière",en:"beer",cat:"Drinks",ex:"Une bière pression."},
+  {fr:"la pomme",en:"apple",cat:"Fruit",ex:"Une pomme par jour."},
+  {fr:"l'orange (f)",en:"orange",cat:"Fruit",ex:"Je presse des oranges."},
+  {fr:"la banane",en:"banana",cat:"Fruit",ex:"Une banane pour le goûter."},
+  {fr:"les fraises (f pl)",en:"strawberries",cat:"Fruit",ex:"Des fraises à la crème."},
+  {fr:"le citron",en:"lemon",cat:"Fruit",ex:"Un thé au citron."},
+  {fr:"le fromage",en:"cheese",cat:"Dairy",ex:"Un plateau de fromages."},
+  {fr:"le beurre",en:"butter",cat:"Dairy",ex:"Du pain et du beurre."},
+  {fr:"les œufs (m pl)",en:"eggs",cat:"Dairy",ex:"Deux œufs au plat."},
+  {fr:"la crème",en:"cream",cat:"Dairy",ex:"De la crème fraîche."},
+];
+
+// ── TRAVEL ──
+const TRAVEL=[
+  {fr:"le passeport",en:"passport",ex:"J'ai oublié mon passeport!"},
+  {fr:"le billet",en:"ticket",ex:"Je voudrais un billet aller-retour."},
+  {fr:"la valise",en:"suitcase",ex:"Ma valise est trop lourde."},
+  {fr:"l'hôtel (m)",en:"hotel",ex:"Nous avons réservé un hôtel."},
+  {fr:"la chambre",en:"room",ex:"Avez-vous une chambre libre?"},
+  {fr:"la réservation",en:"reservation",ex:"J'ai une réservation au nom de Dupont."},
+  {fr:"la carte",en:"map/card",ex:"Avez-vous une carte de la ville?"},
+  {fr:"le bus",en:"bus",ex:"Quel bus va au centre-ville?"},
+  {fr:"le métro",en:"subway/metro",ex:"Je prends le métro."},
+  {fr:"le taxi",en:"taxi",ex:"Pouvez-vous appeler un taxi?"},
+  {fr:"l'arrêt (m)",en:"stop (bus/tram)",ex:"Le prochain arrêt."},
+  {fr:"la sortie",en:"exit",ex:"Où est la sortie?"},
+  {fr:"le guichet",en:"ticket window",ex:"Je fais la queue au guichet."},
+  {fr:"le retard",en:"delay",ex:"Le vol a du retard."},
+  {fr:"la douane",en:"customs",ex:"Je passe par la douane."},
+  {fr:"le visa",en:"visa",ex:"J'ai besoin d'un visa."},
+  {fr:"l'aéroport (m)",en:"airport",ex:"L'aéroport est loin."},
+  {fr:"la gare",en:"train station",ex:"La gare est près d'ici."},
+  {fr:"l'office de tourisme (m)",en:"tourist office",ex:"L'office de tourisme est ouvert."},
+  {fr:"l'assurance (f)",en:"insurance",ex:"J'ai une assurance voyage."},
+];
+
+// ── FAMILY ──
+const FAMILY=[
+  {fr:"le père",en:"father",ex:"Mon père travaille beaucoup."},
+  {fr:"la mère",en:"mother",ex:"Ma mère cuisine très bien."},
+  {fr:"le frère",en:"brother",ex:"Mon frère est étudiant."},
+  {fr:"la sœur",en:"sister",ex:"Ma sœur habite à Lyon."},
+  {fr:"le mari / l'époux",en:"husband",ex:"Son mari est médecin."},
+  {fr:"la femme / l'épouse",en:"wife",ex:"Sa femme est avocate."},
+  {fr:"le fils",en:"son",ex:"Leur fils a dix ans."},
+  {fr:"la fille",en:"daughter",ex:"Sa fille étudie à Paris."},
+  {fr:"le grand-père",en:"grandfather",ex:"Mon grand-père a quatre-vingts ans."},
+  {fr:"la grand-mère",en:"grandmother",ex:"Ma grand-mère fait de bons gâteaux."},
+  {fr:"l'oncle (m)",en:"uncle",ex:"Mon oncle habite en Bretagne."},
+  {fr:"la tante",en:"aunt",ex:"Ma tante est professeure."},
+  {fr:"le cousin / la cousine",en:"cousin",ex:"Mes cousins viennent ce week-end."},
+  {fr:"le neveu",en:"nephew",ex:"Mon neveu a deux ans."},
+  {fr:"la nièce",en:"niece",ex:"Sa nièce est très mignonne."},
+  {fr:"les parents (m pl)",en:"parents",ex:"Mes parents habitent à Lyon."},
+  {fr:"les grands-parents (m pl)",en:"grandparents",ex:"Mes grands-parents sont à la retraite."},
+  {fr:"le bébé",en:"baby",ex:"Le bébé dort."},
+  {fr:"l'enfant (m/f)",en:"child",ex:"Ils ont trois enfants."},
+  {fr:"le petit-fils",en:"grandson",ex:"C'est son petit-fils."},
+  {fr:"la petite-fille",en:"granddaughter",ex:"Sa petite-fille est adorable."},
+  {fr:"le parrain",en:"godfather",ex:"Mon parrain est généreux."},
+  {fr:"la marraine",en:"godmother",ex:"Ma marraine m'a offert un cadeau."},
+];
+
+// ── SCHOOL & WORK ──
+const SCHOOL=[
+  {fr:"l'école (f)",en:"school",cat:"School",ex:"L'école commence à huit heures."},
+  {fr:"l'université (f)",en:"university",cat:"School",ex:"Il étudie à l'université."},
+  {fr:"la classe",en:"class/classroom",cat:"School",ex:"La classe est grande."},
+  {fr:"le cours",en:"lesson/class",cat:"School",ex:"Le cours de français est à dix heures."},
+  {fr:"le professeur",en:"teacher/professor",cat:"School",ex:"Le professeur explique bien."},
+  {fr:"l'élève (m/f)",en:"pupil/student",cat:"School",ex:"Les élèves écoutent."},
+  {fr:"le devoir",en:"homework",cat:"School",ex:"J'ai des devoirs à faire."},
+  {fr:"l'examen (m)",en:"exam",cat:"School",ex:"J'ai un examen demain."},
+  {fr:"la note",en:"grade/mark",cat:"School",ex:"J'ai eu une bonne note."},
+  {fr:"le dictionnaire",en:"dictionary",cat:"School",ex:"J'ai besoin d'un dictionnaire."},
+  {fr:"le stylo",en:"pen",cat:"School",ex:"Passe-moi ton stylo."},
+  {fr:"le crayon",en:"pencil",cat:"School",ex:"J'ai perdu mon crayon."},
+  {fr:"le cahier",en:"notebook",cat:"School",ex:"Ouvre ton cahier."},
+  {fr:"le bureau",en:"desk/office",cat:"Work",ex:"Mon bureau est en désordre."},
+  {fr:"le travail",en:"work/job",cat:"Work",ex:"Il cherche un nouveau travail."},
+  {fr:"le collègue",en:"colleague",cat:"Work",ex:"Mes collègues sont sympathiques."},
+  {fr:"la réunion",en:"meeting",cat:"Work",ex:"J'ai une réunion à quatorze heures."},
+  {fr:"le salaire",en:"salary",cat:"Work",ex:"Il a un bon salaire."},
+  {fr:"la retraite",en:"retirement",cat:"Work",ex:"Il est à la retraite."},
+  {fr:"le patron/la patronne",en:"boss",cat:"Work",ex:"Mon patron est exigeant."},
+];
+
+// ── WEATHER ──
+const WEATHER=[
+  {fr:"le soleil",en:"sun",ex:"Le soleil brille."},
+  {fr:"la pluie",en:"rain",ex:"La pluie tombe."},
+  {fr:"la neige",en:"snow",ex:"La neige couvre les toits."},
+  {fr:"le vent",en:"wind",ex:"Le vent souffle fort."},
+  {fr:"le nuage",en:"cloud",ex:"Il y a des nuages."},
+  {fr:"l'orage (m)",en:"storm",ex:"Un orage arrive."},
+  {fr:"le brouillard",en:"fog",ex:"Il y a du brouillard ce matin."},
+  {fr:"la chaleur",en:"heat",ex:"La chaleur est insupportable."},
+  {fr:"le froid",en:"cold",ex:"Le froid est intense."},
+  {fr:"Il fait beau.",en:"The weather is nice.",ex:"Il fait beau aujourd'hui!"},
+  {fr:"Il fait chaud.",en:"It is hot.",ex:"Il fait très chaud en été."},
+  {fr:"Il fait froid.",en:"It is cold.",ex:"Il fait froid en hiver."},
+  {fr:"Il pleut.",en:"It is raining.",ex:"Il pleut depuis ce matin."},
+  {fr:"Il neige.",en:"It is snowing.",ex:"Il neige en montagne."},
+  {fr:"Il y a du vent.",en:"It is windy.",ex:"Il y a beaucoup de vent."},
+  {fr:"Il y a du soleil.",en:"It is sunny.",ex:"Il y a du soleil aujourd'hui."},
+  {fr:"la saison",en:"season",ex:"Ma saison préférée est l'automne."},
+  {fr:"le printemps",en:"spring",ex:"Les fleurs poussent au printemps."},
+  {fr:"l'été (m)",en:"summer",ex:"J'aime l'été."},
+  {fr:"l'automne (m)",en:"autumn",ex:"Les feuilles tombent en automne."},
+  {fr:"l'hiver (m)",en:"winter",ex:"L'hiver est rigoureux."},
+  {fr:"la forêt",en:"forest",ex:"La forêt est magnifique."},
+  {fr:"la rivière",en:"river",ex:"La rivière coule vite."},
+  {fr:"la montagne",en:"mountain",ex:"La montagne est enneigée."},
+  {fr:"la mer",en:"sea",ex:"Je vais à la mer en été."},
+];
+
+// ── EMOTIONS ──
+const EMOTIONS=[
+  {fr:"heureux/heureuse",en:"happy",ex:"Je suis très heureux."},
+  {fr:"triste",en:"sad",ex:"Elle est triste aujourd'hui."},
+  {fr:"en colère",en:"angry",ex:"Il est en colère."},
+  {fr:"surpris(e)",en:"surprised",ex:"Je suis surpris!"},
+  {fr:"effrayé(e)",en:"scared/frightened",ex:"L'enfant est effrayé."},
+  {fr:"inquiet/inquiète",en:"worried",ex:"Je suis inquiet pour toi."},
+  {fr:"fatigué(e)",en:"tired",ex:"Je suis épuisé."},
+  {fr:"ennuyé(e)",en:"bored/annoyed",ex:"Je m'ennuie."},
+  {fr:"amoureux/amoureuse",en:"in love",ex:"Il est amoureux."},
+  {fr:"jaloux/jalouse",en:"jealous",ex:"Elle est jalouse."},
+  {fr:"fier/fière",en:"proud",ex:"Je suis fier de toi."},
+  {fr:"gêné(e)",en:"embarrassed",ex:"Je suis gêné."},
+  {fr:"déçu(e)",en:"disappointed",ex:"Je suis très déçu."},
+  {fr:"soulagé(e)",en:"relieved",ex:"Je suis soulagé."},
+  {fr:"nostalgique",en:"nostalgic",ex:"Je suis nostalgique."},
+  {fr:"optimiste",en:"optimistic",ex:"Elle est optimiste."},
+  {fr:"pessimiste",en:"pessimistic",ex:"Il est pessimiste."},
+  {fr:"stressé(e)",en:"stressed",ex:"Je suis stressé au travail."},
+  {fr:"calme",en:"calm",ex:"Reste calme."},
+  {fr:"confiant(e)",en:"confident",ex:"Elle est confiante."},
+  {fr:"la joie",en:"joy",ex:"La joie se lit sur son visage."},
+  {fr:"la tristesse",en:"sadness",ex:"La tristesse l'envahit."},
+  {fr:"la peur",en:"fear",ex:"La peur le paralyse."},
+  {fr:"la colère",en:"anger",ex:"Sa colère est compréhensible."},
+  {fr:"l'amour (m)",en:"love",ex:"L'amour est universel."},
+  {fr:"la honte",en:"shame",ex:"Il a honte."},
+];
+
+// ── TENSES ──
+const TENSES=[
+  {name:"Présent de l'indicatif",eng:"Present Tense",desc:"For current actions, habits, and general truths. The most essential tense.",formula:"Verb stem + endings: -er → e,es,e,ons,ez,ent | -ir → is,is,it,issons,issez,issent | -re → s,s,—,ons,ez,ent",ex:{verb:"Parler",rows:[["je","parle"],["tu","parles"],["il/elle","parle"],["nous","parlons"],["vous","parlez"],["ils/elles","parlent"]]},usage:["Je mange une pomme. (I am eating an apple.)","Il travaille chaque jour. (He works every day.)","La Terre tourne. (The Earth rotates.)"]},
+  {name:"Passé Composé",eng:"Past Tense (completed actions)",desc:"For completed actions in the past. Formed with avoir or être + past participle. This is the main past tense in spoken French.",formula:"avoir/être (present) + past participle",ex:{verb:"Manger",rows:[["j'","ai mangé"],["tu","as mangé"],["il/elle","a mangé"],["nous","avons mangé"],["vous","avez mangé"],["ils/elles","ont mangé"]]},usage:["J'ai mangé une pizza. (I ate a pizza.)","Elle est allée à Paris. (She went to Paris.)","Nous avons vu ce film. (We saw that film.)"]},
+  {name:"Imparfait",eng:"Imperfect Past",desc:"For ongoing past states, habits in the past, and background descriptions. Often contrasted with passé composé.",formula:"Nous-stem (present) + endings: -ais,-ais,-ait,-ions,-iez,-aient",ex:{verb:"Parler",rows:[["je","parlais"],["tu","parlais"],["il/elle","parlait"],["nous","parlions"],["vous","parliez"],["ils/elles","parlaient"]]},usage:["Quand j'étais enfant, je jouais. (When I was a child, I used to play.)","Il faisait beau. (The weather was nice.)","Nous habitions à Lyon. (We used to live in Lyon.)"]},
+  {name:"Futur Simple",eng:"Simple Future",desc:"For actions that will happen. More formal than futur proche. Many irregular stems.",formula:"Infinitive + endings: -ai,-as,-a,-ons,-ez,-ont (drop -e for -re verbs)",ex:{verb:"Parler",rows:[["je","parlerai"],["tu","parleras"],["il/elle","parlera"],["nous","parlerons"],["vous","parlerez"],["ils/elles","parleront"]]},usage:["Je partirai demain. (I will leave tomorrow.)","Il fera beau ce weekend. (It will be nice weather.)","Nous voyagerons. (We will travel.)"]},
+  {name:"Futur Proche",eng:"Near Future (going to…)",desc:"The most common way to express the future in spoken French. Very natural and simple to form.",formula:"aller (present tense) + infinitive",ex:{verb:"Manger",rows:[["je","vais manger"],["tu","vas manger"],["il/elle","va manger"],["nous","allons manger"],["vous","allez manger"],["ils/elles","vont manger"]]},usage:["Je vais partir. (I'm going to leave.)","Elle va apprendre le français. (She's going to learn French.)","Nous allons manger ensemble. (We're going to eat together.)"]},
+  {name:"Conditionnel Présent",eng:"Conditional (Would…)",desc:"For hypothetical situations, polite requests, and 'if' clauses. Je voudrais is the most useful conditional form.",formula:"Future stem + imperfect endings: -ais,-ais,-ait,-ions,-iez,-aient",ex:{verb:"Vouloir",rows:[["je","voudrais"],["tu","voudrais"],["il/elle","voudrait"],["nous","voudrions"],["vous","voudriez"],["ils/elles","voudraient"]]},usage:["Je voudrais un café. (I would like a coffee.)","Pourrais-tu m'aider? (Could you help me?)","Si j'avais le temps, je lirais plus. (If I had time, I would read more.)"]},
+  {name:"Subjonctif Présent",eng:"Present Subjunctive",desc:"Required after expressions of doubt, wish, emotion, and certain conjunctions. Key for fluency.",formula:"ils-stem (present) + endings: -e,-es,-e,-ions,-iez,-ent",ex:{verb:"Partir",rows:[["je","parte"],["tu","partes"],["il/elle","parte"],["nous","partions"],["vous","partiez"],["ils/elles","partent"]]},usage:["Il faut que tu viennes. (You must come.)","Je veux qu'elle soit heureuse. (I want her to be happy.)","Bien que ce soit difficile… (Although it is difficult…)"]},
+  {name:"Impératif",eng:"Imperative (Commands)",desc:"Used to give orders, instructions, or advice. Uses tu, nous, and vous forms only — no subject pronoun.",formula:"Tu/nous/vous forms of present tense (drop tu for -er verbs)",ex:{verb:"Parler",rows:[["tu","Parle!"],["nous","Parlons!"],["vous","Parlez!"]]},usage:["Écoute-moi! (Listen to me!)","Allons au cinéma! (Let's go to the cinema!)","Soyez patients. (Be patient.)"]},
+  {name:"Plus-que-parfait",eng:"Pluperfect (Had done…)",desc:"For actions completed before another past action. 'The past of the past.'",formula:"avoir/être (imparfait) + past participle",ex:{verb:"Manger",rows:[["j'","avais mangé"],["tu","avais mangé"],["il/elle","avait mangé"],["nous","avions mangé"],["vous","aviez mangé"],["ils/elles","avaient mangé"]]},usage:["Il était parti avant mon arrivée. (He had left before I arrived.)","J'avais déjà mangé quand tu as appelé. (I had already eaten when you called.)"]},
+];
+
+// ── GRAMMAR ──
+const GRAMMAR=[
+  {title:"1. Gender of Nouns",body:"Every French noun is masculine (m) or feminine (f) — there is no neutral. Gender affects articles, adjectives, and pronouns. You must memorise the gender with each noun.",table:{h:["Gender","Definite Art.","Indefinite Art.","Example"],r:[["Masculine (m)","le","un","le livre — the book"],["Feminine (f)","la","une","la maison — the house"],["Before vowel/h","l'","un/une","l'école — the school"]]},examples:[{fr:"un garçon (m) — a boy",en:""},{fr:"une fille (f) — a girl",en:""},{fr:"un problème (m) — a problem",en:""},{fr:"une solution (f) — a solution",en:""}],tip:"Common feminine endings: -tion, -sion, -ance, -ence, -ure, -ette, -euse, -ière. Common masculine endings: -ment, -age, -isme, -eur, -eau, -ier."},
+  {title:"2. Adjective Agreement",body:"French adjectives agree in gender AND number with the noun. They usually follow the noun (unlike English), but some common adjectives come before it.",table:{h:["Form","Rule","Example"],r:[["Masc. singular","base form","un chat noir — a black cat"],["Fem. singular","add -e","une robe noire — a black dress"],["Masc. plural","add -s","des chats noirs"],["Fem. plural","add -es","des robes noires"],["Already ends in -e","no change","un livre facile / une leçon facile"],["Ends in -eux","→ -euse","heureux / heureuse"],["Ends in -er","→ -ère","cher / chère"],["Irregular","must memorise","beau/belle, nouveau/nouvelle, vieux/vieille"]]},examples:[{fr:"Il est grand. / Elle est grande.",en:"He is tall. / She is tall."},{fr:"un beau garçon / une belle fille",en:"a handsome boy / a beautiful girl"}],tip:"BAGS adjectives come BEFORE the noun: Beauty (beau, joli), Age (jeune, vieux, nouveau), Good/Bad (bon, mauvais), Size (grand, petit, gros, long)."},
+  {title:"3. Negation — Making Sentences Negative",body:"To negate a verb, place NE before it and PAS after. In spoken French, NE is often dropped. Negation changes articles: un/une/des/du/de la → DE.",table:{h:["Pattern","French","English"],r:[["ne … pas","Je ne mange pas.","I don't eat."],["ne … jamais","Je ne fume jamais.","I never smoke."],["ne … plus","Il ne travaille plus.","He no longer works."],["ne … rien","Elle ne dit rien.","She says nothing."],["ne … personne","Il ne voit personne.","He sees nobody."],["ne … que","Je ne bois que de l'eau.","I only drink water."],["ne … ni … ni","Je n'aime ni le café ni le thé.","I like neither coffee nor tea."],["ne … nulle part","Je ne vais nulle part.","I'm not going anywhere."]]},examples:[{fr:"J'ai un chat. → Je n'ai pas de chat.",en:"I have a cat. → I don't have a cat."},{fr:"Il mange de la viande. → Il ne mange pas de viande.",en:"He eats meat. → He doesn't eat meat."}],tip:"After negation: un/une → de/d', du/de la/des → de/d'. Exception: after ÊTRE, articles don't change. 'Ce n'est pas un problème.'"},
+  {title:"4. Questions — Three Ways to Ask",body:"French has three question structures, ranging from very casual to formal. All are correct.",table:{h:["Method","Example","Level"],r:[["Rising intonation (voice goes up)","Tu parles français?","Informal spoken"],["Est-ce que + statement","Est-ce que tu parles français?","Neutral, everyday"],["Inversion (verb before subject)","Parles-tu français?","Formal / written"],["Question word + est-ce que","Où est-ce que tu habites?","Neutral"],["Question word + inversion","Où habites-tu?","Formal"]]},examples:[{fr:"C'est quoi ça? / Qu'est-ce que c'est?",en:"What is that? (informal / neutral)"},{fr:"Pourquoi est-ce que tu pleures? / Pourquoi pleures-tu?",en:"Why are you crying?"}],tip:"Key question words: qui (who), que/quoi (what), où (where), quand (when), pourquoi (why), comment (how), combien (how much/many), quel/quelle (which/what)."},
+  {title:"5. The Passé Composé",body:"The main past tense for completed actions. Formed with AVOIR or ÊTRE in the present tense + past participle. Most verbs use avoir. 17 verbs (and all reflexive verbs) use être.",table:{h:["Auxiliary","Verbs","Agreement"],r:[["AVOIR","Most verbs (parler, manger, voir…)","Participle does NOT agree with subject"],["ÊTRE","MRS DR VANDERTRAMP + reflexives","Participle AGREES with subject in gender/number"]]},examples:[{fr:"J'ai mangé une pizza. (avoir)",en:"I ate a pizza."},{fr:"Elle est allée à Paris. (être — feminine → allée)",en:"She went to Paris."},{fr:"Ils se sont levés tôt. (reflexive → être)",en:"They got up early."}],tip:"MRS DR VANDERTRAMP: Monter, Rester, Sortir, Descendre, Retourner, Venir, Arriver, Naître, Devenir, Entrer, Rentrer, Tomber, Revenir, Aller, Mourir, Partir."},
+  {title:"6. Imparfait vs Passé Composé",body:"Both are past tenses but used differently. This distinction is one of the most important in French.",table:{h:["Imparfait","Passé Composé"],r:[["Ongoing / habitual past actions","Completed, specific past events"],["Background descriptions","Actions that interrupt the background"],["States of being (emotions, weather)","Actions with a clear beginning/end"],["Used to do / was doing","Did / has done"],["Quand j'étais jeune, je jouais au foot.","J'ai joué au foot hier."]]},examples:[{fr:"Il pleuvait quand je suis sorti.",en:"It was raining (imparfait) when I went out (passé composé)."},{fr:"Chaque été, nous allions en Bretagne.",en:"Every summer, we used to go to Brittany. (imparfait — habit)"}],tip:"Trigger words for imparfait: toujours, souvent, d'habitude, tous les jours, chaque, quand j'étais enfant. Trigger words for PC: hier, soudain, un jour, finalement."},
+  {title:"7. The Subjunctive — When to Use It",body:"The subjunctif is used after certain expressions — mainly doubt, wish, emotion, necessity, and specific conjunctions. It comes after QUE.",table:{h:["Category","Trigger phrase","Example"],r:[["Necessity","il faut que, il est nécessaire que","Il faut que tu viennes."],["Wish / desire","vouloir que, souhaiter que, désirer que","Je veux qu'elle soit heureuse."],["Emotion","être content(e) que, avoir peur que","Je suis content qu'il vienne."],["Doubt","douter que, ne pas croire que","Je doute qu'il ait raison."],["Conjunctions","bien que, pour que, avant que, à moins que","Bien que ce soit difficile…"],["Superlatives","le plus… que, le seul… que","C'est le meilleur film que j'aie vu."]]},examples:[{fr:"Il faut que vous parliez français.",en:"You must speak French."},{fr:"Je suis désolé que tu ne puisses pas venir.",en:"I'm sorry you can't come."}],tip:"To form: take ils-form of present tense, drop -ent, add: -e, -es, -e, -ions, -iez, -ent. Irregular subjonctifs to memorise: être (soit), avoir (ait), aller (aille), faire (fasse), pouvoir (puisse), savoir (sache), vouloir (veuille)."},
+  {title:"8. Conditional — Would / Could / Should",body:"The conditionnel is used for hypothetical situations, polite requests, and the 'result' clause in if/then sentences.",table:{h:["Use","Example","English"],r:[["Polite request","Je voudrais un café.","I would like a coffee."],["Hypothetical","J'achèterais une maison.","I would buy a house."],["If/then (result clause)","Si j'avais le temps, je lirais plus.","If I had time, I would read more."],["Advice","Tu devrais étudier.","You should study."],["Reported speech","Il a dit qu'il viendrait.","He said he would come."]]},examples:[{fr:"Si j'étais riche, je voyagerais partout.",en:"If I were rich, I would travel everywhere."},{fr:"Pourriez-vous m'aider?",en:"Could you help me?"}],tip:"Formation: future stem + imperfect endings (-ais, -ais, -ait, -ions, -iez, -aient). The same irregular stems as futur simple: être → ser-, avoir → aur-, aller → ir-, faire → fer-, pouvoir → pourr-."},
+  {title:"9. Object Pronouns — Order in a Sentence",body:"When a sentence has multiple object pronouns, they must appear in a specific order before the verb.",table:{h:["Position","Pronouns"],r:[["1st","me, te, se, nous, vous"],["2nd","le, la, les"],["3rd","lui, leur"],["4th","y"],["5th","en"]]},examples:[{fr:"Il me le donne.",en:"He gives it to me."},{fr:"Elle lui en parle.",en:"She talks to him about it."},{fr:"Je les y ai vus.",en:"I saw them there."}],tip:"In affirmative commands (imperative), pronouns go AFTER the verb with a hyphen: Donne-le-moi! (Give it to me!) — and me/te become moi/toi."},
+  {title:"10. The Pronoun Y",body:"Y replaces a place or a phrase introduced by à + noun. It means 'there' or 'to it/them'.",table:{h:["Original sentence","With Y","English"],r:[["Je vais à Paris.","J'y vais.","I go there."],["Il pense à son travail.","Il y pense.","He thinks about it."],["Nous allons à la réunion.","Nous y allons.","We're going to it."]]},examples:[{fr:"Tu vas au marché? — Oui, j'y vais.",en:"Are you going to the market? — Yes, I'm going there."},{fr:"Il répond à la question? — Oui, il y répond.",en:"Does he answer the question? — Yes, he answers it."}],tip:"Y replaces à + thing/place. For à + PERSON, use indirect object pronouns (lui, leur) instead."},
+  {title:"11. The Pronoun EN",body:"EN replaces a noun or phrase introduced by DE, DU, DE LA, DES, or a quantity.",table:{h:["Original sentence","With EN","English"],r:[["Je mange du pain.","J'en mange.","I eat some."],["Il a trois chats.","Il en a trois.","He has three (of them)."],["Elle parle de son voyage.","Elle en parle.","She talks about it."],["Nous avons besoin d'argent.","Nous en avons besoin.","We need some."]]},examples:[{fr:"Tu veux du café? — Oui, j'en veux.",en:"Do you want coffee? — Yes, I want some."},{fr:"Combien de frères as-tu? — J'en ai deux.",en:"How many brothers do you have? — I have two (of them)."}],tip:"EN always stays close to the verb. In passé composé with avoir, the past participle does NOT agree with EN."},
+  {title:"12. Relative Pronouns: QUI, QUE, DONT, OÙ",body:"Relative pronouns link clauses. Choosing the right one depends on the role of the word in the relative clause.",table:{h:["Pronoun","Role","Example"],r:[["qui","subject of relative clause","L'homme qui parle est mon père."],["que / qu'","direct object of relative clause","Le livre que je lis est intéressant."],["dont","replaces de + noun","L'ami dont je t'ai parlé est là."],["où","place or time reference","La ville où j'habite est belle."],["lequel/laquelle","after most prepositions","La table sur laquelle j'écris."]]},examples:[{fr:"C'est la fille qui m'a aidé.",en:"She's the girl who helped me."},{fr:"Voici le film dont je t'ai parlé.",en:"Here's the film I told you about."}],tip:"Que becomes QU' before a vowel. Don't confuse QUI (who) with QU'EST-CE QUI/QUE (question words)."},
+  {title:"13. Adverbs — Formation and Placement",body:"Most adverbs are formed by adding -MENT to the feminine adjective. They usually go after the verb (or after the past participle in compound tenses).",table:{h:["Adjective (m)","Adjective (f)","Adverb","English"],r:[["lent","lente","lentement","slowly"],["heureux","heureuse","heureusement","happily / fortunately"],["actif","active","activement","actively"],["vrai","vraie","vraiment","really / truly"],["absolu","absolue","absolument","absolutely"],["rapide","rapide","rapidement","quickly"],["facile","facile","facilement","easily"]]},examples:[{fr:"Elle parle lentement.",en:"She speaks slowly."},{fr:"Il a rapidement répondu.",en:"He answered quickly."}],tip:"Irregular adverbs: bien (well), mal (badly), mieux (better), pire (worse), beaucoup (a lot), peu (a little), très (very), trop (too much)."},
+  {title:"14. Comparatives and Superlatives",body:"Compare people and things using plus (more), moins (less), aussi (as), and superlatives le plus / le moins.",table:{h:["Type","Structure","Example"],r:[["Comparative more","plus + adj + que","Il est plus grand que moi."],["Comparative less","moins + adj + que","Elle est moins rapide que lui."],["Comparative equal","aussi + adj + que","Je suis aussi fatigué que toi."],["Superlative most","le/la/les plus + adj","C'est le plus beau film."],["Superlative least","le/la/les moins + adj","C'est la moins chère."],["Irregular: bon","meilleur(e)","Ce vin est meilleur."],["Irregular: mauvais","pire","C'est encore pire."],["Irregular: bien","mieux","Tu vas mieux?"],["Irregular: mal","pis (or plus mal)","C'est encore pis."]]},examples:[{fr:"Paris est plus grand que Lyon.",en:"Paris is bigger than Lyon."},{fr:"C'est le meilleur restaurant de la ville.",en:"It's the best restaurant in the city."}],tip:"With nouns: plus de / moins de / autant de — Il a plus d'argent que moi. Superlative of adverbs: C'est elle qui chante le mieux."},
+  {title:"15. Demonstrative Adjectives & Pronouns",body:"Demonstrative adjectives (this/that/these/those) must agree with the noun they modify.",table:{h:["","Masculine","Feminine","Plural"],r:[["Demonstrative adj.","ce / cet (vowel)","cette","ces"],["Meaning","this / that","this / that","these / those"],["Demonstrative pron.","celui","celle","ceux / celles"]]},examples:[{fr:"Ce livre est intéressant. / Cet homme est gentil.",en:"This book is interesting. / This man is kind."},{fr:"Je préfère cette robe.",en:"I prefer this dress."},{fr:"Celui-ci ou celui-là?",en:"This one or that one?"}],tip:"Add -ci for 'this one here' and -là for 'that one there': ce livre-ci (this book) vs ce livre-là (that book)."},
+  {title:"16. Possessive Adjectives",body:"Possessive adjectives agree with the NOUN OWNED, not the owner. They replace de + article + noun.",table:{h:["Owner","Masc. noun","Fem. noun","Plural noun"],r:[["my","mon","ma (mon before vowel)","mes"],["your (tu)","ton","ta (ton before vowel)","tes"],["his/her/its","son","sa (son before vowel)","ses"],["our","notre","notre","nos"],["your (vous)","votre","votre","vos"],["their","leur","leur","leurs"]]},examples:[{fr:"C'est mon livre. / C'est ma maison.",en:"It's my book. / It's my house."},{fr:"Mon amie est arrivée. (NOT ma — before vowel)",en:"My friend arrived."}],tip:"Son/sa/ses can mean his, her, or its — the meaning depends on context, not the owner's gender."},
+  {title:"17. The Imperative (Commands)",body:"Used to give orders, suggestions, or advice. Uses tu, nous, and vous forms without the subject pronoun.",table:{h:["Subject","Formation","Example"],r:[["tu","-ER verbs: drop -s from tu form","Parle! / Mange! / Vas-y!"],["tu","-IR/-RE verbs: use tu form","Finis! / Prends! / Dis!"],["nous","use nous form","Parlons! / Allons-y!"],["vous","use vous form","Parlez! / Venez!"]]},examples:[{fr:"Écoute-moi! / Écoutez-moi!",en:"Listen to me!"},{fr:"Ne fais pas ça! / Ne faites pas ça!",en:"Don't do that!"},{fr:"Soyez patients.",en:"Be patient. (être → soyez)"}],tip:"Irregular imperatives: être → sois/soyons/soyez | avoir → aie/ayons/ayez | savoir → sache/sachons/sachez | vouloir → veuille/veuillez."},
+  {title:"18. Si Clauses (If/Then)",body:"Si (if) clauses express conditions and their results. The tense in each part changes depending on how likely the condition is.",table:{h:["Condition type","SI clause (if)","Main clause (then)"],r:[["Possible/likely","present tense","future simple"],["Hypothetical (unlikely)","imparfait","conditionnel présent"],["Impossible/regret","plus-que-parfait","conditionnel passé"]]},examples:[{fr:"Si tu viens, on mangera ensemble.",en:"If you come, we'll eat together. (possible)"},{fr:"Si j'avais de l'argent, j'achèterais une voiture.",en:"If I had money, I'd buy a car. (hypothetical)"},{fr:"Si j'avais su, je n'aurais pas dit ça.",en:"If I had known, I wouldn't have said that. (impossible)"}],tip:"NEVER use SI + conditionnel or SI + futur. The si clause always uses indicative tenses."},
+  {title:"19. Indirect Speech (Reported Speech)",body:"When reporting what someone said, verb tenses shift back and pronouns/time expressions change.",table:{h:["Direct speech","Indirect speech (after il dit que…)"],r:[["présent → ","imparfait"],["passé composé → ","plus-que-parfait"],["futur → ","conditionnel"],["demain → ","le lendemain"],["hier → ","la veille"],["maintenant → ","alors"]]},examples:[{fr:"Il dit: 'Je viendrai.' → Il a dit qu'il viendrait.",en:"He said: 'I will come.' → He said he would come."},{fr:"Elle dit: 'J'ai faim.' → Elle a dit qu'elle avait faim.",en:"She said: 'I'm hungry.' → She said she was hungry."}],tip:"If the reporting verb is in the present (il dit que…), tenses don't need to shift. Shifts only happen when the reporting verb is past (il a dit que…)."},
+  {title:"20. The Passive Voice",body:"The passive is formed with ÊTRE + past participle (which agrees with the subject). The agent (doer) is introduced by PAR.",table:{h:["Active","Passive","English"],r:[["Le chien mord l'enfant.","L'enfant est mordu par le chien.","The child is bitten by the dog."],["On a construit ce pont en 1900.","Ce pont a été construit en 1900.","This bridge was built in 1900."],["Le directeur a signé le contrat.","Le contrat a été signé par le directeur.","The contract was signed by the director."]]},examples:[{fr:"La lettre est écrite par Marie.",en:"The letter is written by Marie."},{fr:"Ce vin est produit en Bourgogne.",en:"This wine is produced in Burgundy."}],tip:"French often avoids the passive by using ON: On parle français ici. (French is spoken here.) This sounds more natural in everyday speech."},
+  {title:"21. Common Idiomatic Expressions",body:"These fixed expressions don't translate literally — they must be learnt as whole phrases.",table:{h:["French","Literal","Actual meaning"],r:[["Avoir le cafard","to have the cockroach","to feel down / depressed"],["Casser les pieds","to break someone's feet","to annoy someone"],["Avoir du pain sur la planche","to have bread on the board","to have a lot of work to do"],["Poser un lapin","to place a rabbit","to stand someone up"],["Faire la grasse matinée","to make a fat morning","to sleep in"],["Il pleut des cordes","it rains ropes","it's raining cats and dogs"],["Avoir le coup de foudre","to have a lightning bolt","to fall in love at first sight"],["Revenons à nos moutons","let's return to our sheep","let's get back to the subject"],["Ce n'est pas la mer à boire","it's not the sea to drink","it's not that difficult"],["Avoir le beurre et l'argent du beurre","to have the butter and the money from it","to have it both ways"]]},examples:[{fr:"J'ai le cafard ce soir.",en:"I'm feeling down tonight."},{fr:"Il m'a posé un lapin!",en:"He stood me up!"}],tip:"French idioms are key to sounding natural. Learn 2-3 per week and use them in conversation."},
+];
+
+// ── ARTICLES ──
+const ARTICLES=[
+  {title:"Definite Articles — Le, La, L', Les (The)",body:"Used when the noun is specific, already known, or when talking about something in general (likes/dislikes). This last use is different from English.",table:{h:["Gender / context","Article","Example","Note"],r:[["Masculine singular","le","le livre","the book"],["Feminine singular","la","la table","the table"],["Before vowel or silent h","l'","l'école / l'homme","the school / the man"],["All plurals","les","les enfants","the children"],["Contraction: à + le","au","Je vais au marché.","to the market"],["Contraction: de + le","du","Je viens du bureau.","from the office"],["Contractions: à/de + les","aux / des","parler aux enfants","to the children"]]},examples:[{fr:"J'aime le chocolat.",en:"I like chocolate. (in general — French uses le)"},{fr:"Le soleil se lève à l'est.",en:"The sun rises in the east."}],tip:"Unlike English, French uses definite articles for general preferences: J'aime la musique. (I like music.) J'adore le café. (I love coffee.)"},
+  {title:"Indefinite Articles — Un, Une, Des (A / Some)",body:"Used for non-specific nouns, or when introducing something new to the conversation.",table:{h:["Gender","Singular","Plural","Example"],r:[["Masculine","un","des","un chat / des chats"],["Feminine","une","des","une idée / des idées"]]},examples:[{fr:"J'ai un chien.",en:"I have a dog. (any dog, not a specific one)"},{fr:"Il y a des problèmes.",en:"There are (some) problems."},{fr:"Je cherche une maison.",en:"I'm looking for a house."}],tip:"After negation, un/une/des all become DE (or D' before a vowel): Je n'ai pas de chien. Je n'ai pas d'idées."},
+  {title:"Partitive Articles — Du, De la, De l', Des (Some)",body:"Used with uncountable nouns (things you can't count individually, like food or abstract concepts) to express an unspecified quantity.",table:{h:["Gender / context","Article","Example","English"],r:[["Masculine noun","du","Je mange du pain.","I eat (some) bread."],["Feminine noun","de la","Elle boit de la limonade.","She drinks (some) lemonade."],["Before vowel/h","de l'","Il boit de l'eau.","He drinks (some) water."],["Plural (= des)","des","Je mange des épinards.","I eat (some) spinach."]]},examples:[{fr:"Tu veux du café?",en:"Do you want some coffee?"},{fr:"Il faut de la patience.",en:"Patience is needed. (lit: one needs some patience)"}],tip:"After negation, du/de la/de l'/des → DE: Je ne mange pas de viande. Je ne bois pas d'alcool."},
+  {title:"When to Drop the Article",body:"Articles are sometimes omitted in French, particularly with professions after ÊTRE, and with nationalities.",table:{h:["Context","Example","English"],r:[["Profession after être","Il est médecin.","He is a doctor."],["Nationality after être","Elle est française.","She is French."],["After 'en' for transport","Je vais en voiture.","I go by car."],["After preposition 'de' in set expressions","J'ai besoin d'aide.","I need help."],["In lists / headlines","Femmes, enfants, vieillards","Women, children, elderly"]]},examples:[{fr:"Il est avocat. (NO article)",en:"He is a lawyer."},{fr:"C'est un avocat. (WITH article)",en:"He's a lawyer. (identifying him)"}],tip:"When you add an adjective before the profession, the article comes back: C'est un bon médecin. (He's a good doctor.)"},
+];
+
+// ── PRONOUNS ──
+const PRONOUNS_DATA=[
+  {title:"Subject Pronouns — Je, Tu, Il…",body:"Subject pronouns replace the noun performing the action. They are always required in French (unlike Spanish or Italian).",table:{h:["French","English","Plural","English"],r:[["je","I","nous","we"],["tu","you (informal, 1 person)","vous","you (formal or plural)"],["il","he / it (m)","ils","they (m or mixed)"],["elle","she / it (f)","elles","they (all f)"],["on","one / we (informal)","—","—"]]},examples:[{fr:"On y va! (= Nous y allons!)",en:"We're going! (on is very common in speech)"},{fr:"Ils viennent — at least one male in group",en:""},{fr:"Elles viennent — all female group",en:""}],tip:"TU vs VOUS: use TU with friends, family, children, pets. Use VOUS with strangers, professionals, elders, or addressing a group."},
+  {title:"Direct Object Pronouns — Me, Te, Le…",body:"Replace the direct object (who/what receives the action directly). Placed BEFORE the conjugated verb.",table:{h:["Person","Pronoun","Example","English"],r:[["1st sing.","me / m'","Il me regarde.","He looks at me."],["2nd sing.","te / t'","Je te vois.","I see you."],["3rd m. sing.","le / l'","Je le connais.","I know him/it."],["3rd f. sing.","la / l'","Je la connais.","I know her/it."],["1st pl.","nous","Elle nous appelle.","She calls us."],["2nd pl.","vous","Il vous attend.","He waits for you."],["3rd pl.","les","Je les aime.","I love them."]]},examples:[{fr:"Tu vois Marie? — Oui, je la vois.",en:"Do you see Marie? — Yes, I see her."},{fr:"Je vais manger la pizza. → Je vais la manger.",en:"I'm going to eat the pizza. → I'm going to eat it."}],tip:"In 2-verb sentences (modal + infinitive), the pronoun goes before the INFINITIVE: Je veux le voir. (I want to see him.) In imperative: Prends-le! (Take it!) Mange-les! (Eat them!)"},
+  {title:"Indirect Object Pronouns — Me, Te, Lui…",body:"Replace indirect objects — the person TO WHOM or FOR WHOM something is done. Placed before the verb.",table:{h:["Person","Pronoun","Example","English"],r:[["1st sing.","me / m'","Il me parle.","He talks to me."],["2nd sing.","te / t'","Je te donne ça.","I give you this."],["3rd sing. (m or f)","lui","Elle lui écrit.","She writes to him/her."],["1st pl.","nous","Ils nous répondent.","They reply to us."],["2nd pl.","vous","Je vous envoie ça.","I'm sending this to you."],["3rd pl.","leur","Je leur téléphone.","I phone them."]]},examples:[{fr:"Je parle à Marie. → Je lui parle.",en:"I talk to Marie. → I talk to her."},{fr:"Il obéit à ses parents. → Il leur obéit.",en:"He obeys his parents. → He obeys them."}],tip:"LUI and LEUR never elide (no l'). Common verbs needing indirect objects: parler à, téléphoner à, écrire à, répondre à, obéir à, ressembler à, plaire à."},
+  {title:"Stressed (Tonic) Pronouns — Moi, Toi, Lui…",body:"Used for emphasis, after prepositions, in comparisons, after C'EST, and in short responses.",table:{h:["Subject","Stressed pronoun"],r:[["je","moi"],["tu","toi"],["il","lui"],["elle","elle"],["nous","nous"],["vous","vous"],["ils","eux"],["elles","elles"]]},examples:[{fr:"C'est moi! Qui est là? — Moi!",en:"It's me! Who's there? — Me!"},{fr:"Il est plus grand que moi.",en:"He is taller than me."},{fr:"Cette maison est à lui.",en:"This house belongs to him."}],tip:"Also used for compound subjects: Lui et moi allons au cinéma. (He and I are going to the cinema.) And for emphasis: Moi, je ne fume pas. (As for me, I don't smoke.)"},
+  {title:"Reflexive Pronouns — Me, Te, Se…",body:"Used with reflexive verbs where the subject and object are the same person. Also used for reciprocal actions.",table:{h:["Subject","Reflexive pronoun","Example","English"],r:[["je","me / m'","Je me lève.","I get up."],["tu","te / t'","Tu te lèves.","You get up."],["il/elle","se / s'","Il se lève.","He gets up."],["nous","nous","Nous nous levons.","We get up."],["vous","vous","Vous vous levez.","You get up."],["ils/elles","se / s'","Ils se lèvent.","They get up."]]},examples:[{fr:"Ils se regardent. (reciprocal)",en:"They look at each other."},{fr:"Je me suis trompé(e). (past — always être)",en:"I made a mistake."}],tip:"All reflexive verbs form their passé composé with ÊTRE, not avoir. The past participle agrees with the subject: Elle s'est levée tôt. (She got up early.)"},
+  {title:"Indefinite Pronouns — On, Quelqu'un, Rien…",body:"Used to refer to unspecified people or things.",table:{h:["Pronoun","Meaning","Example"],r:[["on","one, we, people in general","On parle français ici."],["quelqu'un","someone","Quelqu'un t'a appelé."],["quelque chose","something","J'ai mangé quelque chose."],["tout le monde","everyone","Tout le monde est là."],["personne","nobody (with ne)","Je ne vois personne."],["rien","nothing (with ne)","Il ne dit rien."],["chacun(e)","each one","Chacun pour soi."],["plusieurs","several","J'ai plusieurs idées."],["certain(e)s","some (people)","Certains pensent que…"],["n'importe qui","anyone at all","N'importe qui peut le faire."]]},examples:[{fr:"Quelqu'un a frappé à la porte.",en:"Someone knocked at the door."},{fr:"Rien n'est impossible.",en:"Nothing is impossible."}],tip:"After personne and rien used as subjects, the verb is still singular: Personne n'est venu. (Nobody came.)"},
+];
+
+// ── PREPOSITIONS ──
+const PREPOSITIONS=[
+  {title:"Core Prepositions — Location & Direction",body:"These prepositions describe where something is or where it's going. Many require contractions with le/les.",table:{h:["French","English","Example"],r:[["à","at / in / to","Je suis à Paris. / Je vais à l'école."],["de","of / from / about","Je viens de Lyon. / Elle parle de toi."],["en","in / to (f. countries, months, transport)","Je vais en France. / en janvier / en voiture."],["dans","in / inside (specific container)","Le chat est dans la boîte."],["sur","on / on top of","Le livre est sur la table."],["sous","under / beneath","Le chat est sous le lit."],["entre","between","C'est entre nous."],["parmi","among","Elle est parmi nous."],["devant","in front of","Il attend devant la porte."],["derrière","behind","Le jardin est derrière la maison."],["à côté de","next to","La boulangerie est à côté de la banque."],["en face de","across from / opposite","Le café est en face de la gare."],["près de","near","L'hôtel est près de la plage."],["loin de","far from","C'est loin de chez moi."],["au-dessus de","above","L'avion vole au-dessus des nuages."],["au-dessous de","below","La cave est au-dessous du salon."],["à droite de","to the right of","La poste est à droite de la mairie."],["à gauche de","to the left of","Le parc est à gauche de l'église."]]},examples:[{fr:"Je vais au marché. (à + le = au)",en:"I go to the market."},{fr:"Elle vient du Canada. (de + le = du)",en:"She comes from Canada."}],tip:"Key contractions: à + le = AU | à + les = AUX | de + le = DU | de + les = DES. À + la and de + la do NOT contract."},
+  {title:"Prepositions — Time",body:"Used to express time, duration, and frequency.",table:{h:["French","English","Example"],r:[["à","at (specific time)","à huit heures — at eight o'clock"],["en","in (month, year, season except spring)","en mars / en 2024 / en été"],["au","in spring","au printemps"],["dans","in (future duration from now)","Je pars dans deux jours. (in 2 days)"],["depuis","since / for (ongoing)","J'étudie le français depuis trois ans."],["pendant","during / for (completed duration)","J'ai étudié pendant deux heures."],["pour","for (intended duration)","Je pars pour une semaine."],["il y a","ago","Il est parti il y a une heure."],["dès","from / as soon as","dès le matin — from the morning"]]},examples:[{fr:"J'habite ici depuis cinq ans.",en:"I've lived here for five years. (still ongoing — use depuis)"},{fr:"J'ai habité là-bas pendant deux ans.",en:"I lived there for two years. (completed — use pendant)"}],tip:"DEPUIS + présent = action that started in the past and is still ongoing. PENDANT + passé composé = completed duration. DANS = future duration from now."},
+  {title:"Prepositions with Countries & Cities",body:"The preposition used to say 'in' or 'to' a country depends on the country's gender.",table:{h:["Rule","Preposition","Examples"],r:[["Feminine country (most ending in -e)","en","en France, en Italie, en Chine, en Espagne"],["Masculine country","au","au Japon, au Canada, au Mexique, au Brésil"],["Plural country","aux","aux États-Unis, aux Pays-Bas"],["City","à","à Paris, à Londres, à Tokyo"],["Island / exception","à or en","à Cuba, en Corse, à Haïti"],["From a f. country","de / d'","Je viens de France / d'Italie"],["From a m. country","du","Je viens du Japon / du Canada"],["From a plural country","des","Je viens des États-Unis"]]},examples:[{fr:"Il va au Portugal mais elle va en Grèce.",en:"He goes to Portugal but she goes to Greece."},{fr:"Elle revient d'Australie.",en:"She comes back from Australia."}],tip:"Remember: le Mexique and le Mozambique are masculine even though they end in -e. When in doubt, look it up!"},
+  {title:"Prepositions with Transport & Means",body:"French uses different prepositions to describe how you travel or do something.",table:{h:["Transport / means","Preposition","Example"],r:[["Car, train, plane, boat","en","en voiture, en train, en avion, en bateau"],["Bicycle, motorbike, horse","à","à vélo, à moto, à cheval"],["Foot","à","à pied"],["Computer, phone","sur","sur l'ordinateur, sur mon téléphone"],["By hand","à la main","écrit à la main (handwritten)"]]},examples:[{fr:"Je vais au travail à vélo.",en:"I go to work by bike."},{fr:"Nous voyageons en train.",en:"We travel by train."}],tip:"A general rule: EN for enclosed/mechanical transport, À for things you ride or use more directly."},
+];
+
+
+// ═══ APP LOGIC ═══
+let verbFilter='all', vocabFilter='all', phraseFilter='all', foodFilter='all', daysFilter='all', schoolFilter='all';
+let openVerbs=new Set();
+let quizMode='verb', quizScore=0, quizTotal=0, quizCurrent=null, quizStreak=0, quizBest=0;
+let QUIZ_POOL=[], usedIndices=new Set();
+
+// ── NAVIGATION ──
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el)el.classList.add('active');
+  const lk=document.querySelector(`.nav-link[data-page="${page}"]`);
+  if(lk)lk.classList.add('active');
+  closeNav();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav-link').forEach(l=>l.addEventListener('click',()=>navigate(l.dataset.page)));
+
+// hamburger
+const hamburger=document.getElementById('hamburger');
+const navEl=document.getElementById('nav');
+const overlay=document.getElementById('overlay');
+function openNav(){navEl.classList.add('open');overlay.classList.add('show');}
+function closeNav(){navEl.classList.remove('open');overlay.classList.remove('show');}
+hamburger.addEventListener('click',openNav);
+overlay.addEventListener('click',closeNav);
+
+// ── HELPERS ──
+function svgSearch(){return '<svg width="14" height="14" viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="#fff" stroke-width="1.3"/><path d="M11 11l3 3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>';}
+function catBtns(cats,activeVal,onClickFn,prefix){
+  return ['all',...cats].map((c,i)=>{
+    const cls='filter-btn'+(c===activeVal?' active':'');
+    return `<button class="${cls}" onclick="${onClickFn}('${c}')">${c==='all'?'All':c}</button>`;
+  }).join('');
+}
+function makeVocabCard(fr,en,ex,cat){
+  return `<div class="vocab-card">
+    ${cat?`<div class="vocab-cat">${cat}</div>`:''}
+    <div class="vocab-fr">${fr}</div>
+    <div class="vocab-en">${en}</div>
+    ${ex?`<div class="vocab-ex">${ex}</div>`:''}
+  </div>`;
+}
+function makeGrammarCard(g){
+  const heads=g.table.h.map(h=>`<th>${h}</th>`).join('');
+  const rows=g.table.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+  const exs=(g.examples||[]).map(e=>`<div class="grammar-ex"><div class="gfr">${e.fr}</div>${e.en?`<div class="gen">${e.en}</div>`:''}  </div>`).join('');
+  return `<div class="grammar-card">
+    <h3>${g.title}</h3>
+    <p>${g.body}</p>
+    <table class="grammar-table"><thead><tr>${heads}</tr></thead><tbody>${rows}</tbody></table>
+    ${exs}
+    <div class="tip-box">💡 ${g.tip}</div>
+  </div>`;
+}
+
+// ── VERB GRID ──
+function buildVerbFilters(){
+  const row=document.getElementById('verb-filters');
+  row.innerHTML=['all','top10','-er','-ir','-re','reflexive'].map(f=>{
+    const labels={all:'All',top10:'★ Top 10','-er':'-ER','-ir':'-IR','-re':'-RE / Irreg.','reflexive':'Reflexive'};
+    return `<button class="filter-btn${f===verbFilter?' active':''}" onclick="setVerbFilter('${f}')">${labels[f]}</button>`;
+  }).join('');
+}
+function setVerbFilter(f){verbFilter=f;buildVerbFilters();renderVerbs();}
+
+function renderVerbs(){
+  const q=(document.getElementById('verb-search')?.value||'').trim().toLowerCase();
+  const grid=document.getElementById('verb-grid');
+  const filtered=VERBS.filter(v=>{
+    if(verbFilter==='top10'&&!v.top10)return false;
+    if(verbFilter!=='all'&&verbFilter!=='top10'&&v.type!==verbFilter)return false;
+    if(q&&!v.fr.toLowerCase().includes(q)&&!v.en.toLowerCase().includes(q))return false;
+    return true;
+  });
+  document.getElementById('verb-count').textContent=filtered.length+' verbs';
+  grid.innerHTML='';
+  if(!filtered.length){grid.innerHTML='<div class="empty-state"><h3>No verbs found</h3><p>Try a different search or filter.</p></div>';return;}
+  filtered.forEach(v=>{
+    const isOpen=openVerbs.has(v.n);
+    const card=document.createElement('div');
+    card.className='card'+(isOpen?' open':'');
+    const tabsHtml=TENSE_KEYS.map((k,i)=>`<button class="conj-tab${i===0?' active':''}" data-t="${k}">${TENSE_LABELS[i]}</button>`).join('');
+    const panesHtml=TENSE_KEYS.map((k,i)=>{
+      const rows=PRONOUNS.map(p=>`<div class="conj-row"><span class="pron">${p}</span><span class="form">${v.conj[k]?.[p]||'—'}</span></div>`).join('');
+      return `<div class="conj-pane${i===0?' active':''}" data-p="${k}" style="display:${i===0?'grid':'none'}">${rows}</div>`;
+    }).join('');
+    card.innerHTML=`
+      <div class="card-header">
+        <span class="card-num">#${v.n}</span>
+        <div class="card-info">
+          <div class="card-fr">${v.fr}${v.top10?'<span class="top10-dot"></span>':''}<span class="tpill ${PILL[v.type]||'tpill-n'}">${PLBL[v.type]||v.type}</span></div>
+          <div class="card-en">${v.en}</div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body" style="display:${isOpen?'block':'none'}">
+        <div class="conj-tabs">${tabsHtml}</div>
+        <div class="conj-panes">${panesHtml}</div>
+        <div class="example-box"><div class="ex-fr">${v.ex.fr}</div><div class="ex-en">${v.ex.en}</div></div>
+      </div>`;
+    // toggle open/close
+    card.querySelector('.card-header').addEventListener('click',()=>{
+      const was=openVerbs.has(v.n);
+      if(was)openVerbs.delete(v.n);else openVerbs.add(v.n);
+      card.classList.toggle('open');
+      card.querySelector('.card-body').style.display=was?'none':'block';
+    });
+    // tense tabs
+    card.querySelectorAll('.conj-tab').forEach(tab=>{
+      tab.addEventListener('click',e=>{
+        e.stopPropagation();
+        card.querySelectorAll('.conj-tab').forEach(t=>t.classList.remove('active'));
+        card.querySelectorAll('.conj-pane').forEach(p=>{p.style.display='none';p.classList.remove('active');});
+        tab.classList.add('active');
+        const pane=card.querySelector(`.conj-pane[data-p="${tab.dataset.t}"]`);
+        if(pane){pane.style.display='grid';pane.classList.add('active');}
+      });
+    });
+    grid.appendChild(card);
+  });
+}
+document.getElementById('verb-search').addEventListener('input',renderVerbs);
+
+// ── VOCAB ──
+function renderVocabPage(){
+  const cats=[...new Set(VOCAB.map(v=>v.cat))];
+  document.getElementById('vocab-filters').innerHTML=catBtns(cats,vocabFilter,'setVocabFilter');
+  renderVocab();
+}
+function setVocabFilter(f){vocabFilter=f;document.getElementById('vocab-filters').innerHTML=[...new Set(VOCAB.map(v=>v.cat))].reduce((h,c,i,a)=>h+`<button class="filter-btn${c===f?' active':''}" onclick="setVocabFilter('${c}')">${c}</button>`,'<button class="filter-btn'+('all'===f?' active':'')+'" onclick="setVocabFilter(\'all\')">All</button>');renderVocab();}
+function renderVocab(){
+  const q=(document.getElementById('vocab-search')?.value||'').trim().toLowerCase();
+  const filtered=VOCAB.filter(v=>(vocabFilter==='all'||v.cat===vocabFilter)&&(!q||v.fr.toLowerCase().includes(q)||v.en.toLowerCase().includes(q)));
+  document.getElementById('vocab-count').textContent=filtered.length+' words';
+  document.getElementById('vocab-grid').innerHTML=filtered.map(v=>makeVocabCard(v.fr,v.en,v.ex,v.cat)).join('');
+}
+document.getElementById('vocab-search').addEventListener('input',renderVocab);
+
+// ── NUMBERS ──
+function renderNumbers(){
+  document.getElementById('numbers-grid').innerHTML=NUMBERS.map(n=>`<div class="num-card"><div class="num-digit">${n.n.toLocaleString()}</div><div class="num-fr">${n.fr}</div><div class="num-pron">${n.pron}</div></div>`).join('');
+}
+
+// ── PHRASES ──
+function renderPhrasesPage(){
+  const cats=[...new Set(PHRASES.map(p=>p.cat))];
+  document.getElementById('phrase-filters').innerHTML=catBtns(cats,phraseFilter,'setPhraseFilter');
+  renderPhrases();
+}
+function setPhraseFilter(f){phraseFilter=f;renderPhrasesPage();}
+function renderPhrases(){
+  const q=(document.getElementById('phrase-search')?.value||'').trim().toLowerCase();
+  const filtered=PHRASES.filter(p=>(phraseFilter==='all'||p.cat===phraseFilter)&&(!q||p.fr.toLowerCase().includes(q)||p.en.toLowerCase().includes(q)));
+  document.getElementById('phrase-grid').innerHTML=filtered.map(p=>`<div class="vocab-card"><div class="vocab-cat">${p.cat}</div><div class="vocab-fr">${p.fr}</div><div class="vocab-en">${p.en}</div></div>`).join('');
+}
+document.getElementById('phrase-search').addEventListener('input',renderPhrases);
+
+// ── COLORS ──
+function renderColors(){
+  document.getElementById('color-grid').innerHTML=COLORS.map(c=>`<div class="vocab-card" style="border-top:3px solid ${c.hex}"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div style="width:20px;height:20px;border-radius:50%;background:${c.hex};border:1px solid rgba(255,255,255,.15);flex-shrink:0"></div><div class="vocab-fr">${c.fr}</div></div><div class="vocab-en">${c.en}</div><div class="vocab-ex">${c.ex}</div></div>`).join('');
+}
+
+// ── DAYS ──
+function renderDaysPage(){
+  const cats=[...new Set(DAYS.map(d=>d.cat))];
+  document.getElementById('days-filters').innerHTML=catBtns(cats,daysFilter,'setDaysFilter');
+  renderDays();
+}
+function setDaysFilter(f){daysFilter=f;renderDaysPage();}
+function renderDays(){
+  const filtered=DAYS.filter(d=>daysFilter==='all'||d.cat===daysFilter);
+  document.getElementById('days-grid').innerHTML=filtered.map(d=>makeVocabCard(d.fr,d.en,d.sub,d.cat)).join('');
+}
+
+// ── BODY ──
+function renderBody(){
+  document.getElementById('body-grid').innerHTML=BODY.map(b=>makeVocabCard(b.fr,b.en,b.ex,null)).join('');
+}
+
+// ── FOOD ──
+function renderFoodPage(){
+  const cats=[...new Set(FOOD.map(f=>f.cat))];
+  document.getElementById('food-filters').innerHTML=catBtns(cats,foodFilter,'setFoodFilter');
+  renderFood();
+}
+function setFoodFilter(f){foodFilter=f;renderFoodPage();}
+function renderFood(){
+  const filtered=FOOD.filter(f=>foodFilter==='all'||f.cat===foodFilter);
+  document.getElementById('food-grid').innerHTML=filtered.map(f=>makeVocabCard(f.fr,f.en,f.ex,f.cat)).join('');
+}
+
+// ── TRAVEL ──
+function renderTravel(){
+  document.getElementById('travel-grid').innerHTML=TRAVEL.map(t=>makeVocabCard(t.fr,t.en,t.ex,null)).join('');
+}
+
+// ── FAMILY ──
+function renderFamily(){
+  document.getElementById('family-grid').innerHTML=FAMILY.map(f=>makeVocabCard(f.fr,f.en,f.ex,null)).join('');
+}
+
+// ── SCHOOL ──
+function renderSchoolPage(){
+  const cats=[...new Set(SCHOOL.map(s=>s.cat))];
+  document.getElementById('school-grid').innerHTML=SCHOOL.map(s=>makeVocabCard(s.fr,s.en,s.ex,s.cat)).join('');
+}
+
+// ── WEATHER ──
+function renderWeather(){
+  document.getElementById('weather-grid').innerHTML=WEATHER.map(w=>makeVocabCard(w.fr,w.en,w.ex,null)).join('');
+}
+
+// ── EMOTIONS ──
+function renderEmotions(){
+  document.getElementById('emotions-grid').innerHTML=EMOTIONS.map(e=>makeVocabCard(e.fr,e.en,e.ex,null)).join('');
+}
+
+// ── TENSES ──
+function renderTenses(){
+  document.getElementById('tense-grid').innerHTML=TENSES.map(t=>`<div class="tense-card">
+    <div class="tense-name">${t.name}</div>
+    <div class="tense-eng">${t.eng}</div>
+    <div class="tense-desc">${t.desc}</div>
+    <table class="tense-table"><thead><tr><th colspan="2">${t.ex.verb}</th></tr></thead><tbody>${t.ex.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+    <div class="tense-formula"><strong>Formula:</strong> ${t.formula}</div>
+    <ul class="tense-usage">${t.usage.map(u=>`<li>${u}</li>`).join('')}</ul>
+  </div>`).join('');
+}
+
+// ── GRAMMAR ──
+function renderGrammar(){document.getElementById('grammar-sec').innerHTML=GRAMMAR.map(makeGrammarCard).join('');}
+function renderArticles(){document.getElementById('articles-sec').innerHTML=ARTICLES.map(makeGrammarCard).join('');}
+function renderPronouns(){document.getElementById('pronouns-sec').innerHTML=PRONOUNS_DATA.map(makeGrammarCard).join('');}
+function renderPrepositions(){document.getElementById('prepositions-sec').innerHTML=PREPOSITIONS.map(makeGrammarCard).join('');}
+
+// ── HOME ──
+function renderHome(){
+  const cards=[
+    {page:'verbs',icon:'📖',title:'200+ Verbs',desc:'Full conjugations across 6 tenses — click any verb to expand'},
+    {page:'tenses',icon:'⏱️',title:'All Tenses',desc:'Présent, Passé Composé, Imparfait, Futur, Conditionnel, Subjonctif & more'},
+    {page:'vocab',icon:'💬',title:'Common Words',desc:'Essential vocabulary: adjectives, nouns, adverbs, and connectors'},
+    {page:'phrases',icon:'💡',title:'Useful Phrases',desc:'Real sentences for greetings, travel, restaurant, and more'},
+    {page:'numbers',icon:'🔢',title:'Numbers',desc:'Count from 0 to 1,000,000 with pronunciation guide'},
+    {page:'grammar',icon:'📐',title:'Grammar Rules',desc:'Gender, adjective agreement, negation, questions explained clearly'},
+    {page:'food',icon:'🍞',title:'Food & Drink',desc:'Navigate any French menu with confidence'},
+    {page:'travel',icon:'✈️',title:'Travel French',desc:'Everything you need for getting around France'},
+    {page:'family',icon:'👨‍👩‍👧',title:'Family',desc:'All family members and relationship words'},
+    {page:'weather',icon:'🌤️',title:'Weather & Nature',desc:'Seasons, weather expressions, and nature words'},
+    {page:'emotions',icon:'😊',title:'Emotions',desc:'Express how you feel in French'},
+    {page:'quiz',icon:'🧠',title:'Vocab Quiz',desc:'Test yourself on verbs, conjugations, and vocabulary'},
+  ];
+  document.getElementById('home-cards').innerHTML=cards.map(c=>`<div class="home-card" onclick="navigate('${c.page}')"><div class="home-card-icon">${c.icon}</div><div class="home-card-title">${c.title}</div><div class="home-card-desc">${c.desc}</div></div>`).join('');
+}
+
+// ── QUIZ — UNLIMITED ENGINE ──
+function buildQuizPool(){
+  const pool=[];
+  VERBS.forEach(v=>{
+    // meaning EN→FR and FR→EN
+    const eans=v.en.toLowerCase().split('/').map(s=>s.trim()).flatMap(s=>[s,s.replace(/^to /,'')]);
+    pool.push({q:'What does "'+v.fr+'" mean?',hint:'English meaning',answers:eans,correct:v.en});
+    pool.push({q:'How do you say "'+v.en+'" in French?',hint:'French infinitive',answers:[v.fr.toLowerCase()],correct:v.fr});
+    // all 6 tenses × 6 pronouns
+    Object.keys(v.conj).forEach(tense=>{
+      PRONOUNS.forEach(p=>{
+        const f=v.conj[tense][p];
+        if(f&&f!=='—')pool.push({q:'['+TENSE_LABELS[TENSE_KEYS.indexOf(tense)]+'] "'+v.fr+'" → '+p+'?',hint:'Type the conjugated form',answers:[f.toLowerCase()],correct:f});
+      });
+    });
+  });
+  VOCAB.forEach(item=>{
+    const ans=[item.en.toLowerCase(),...item.en.toLowerCase().split('/').map(s=>s.trim())];
+    pool.push({q:'Vocab: What does "'+item.fr+'" mean?',hint:'English',answers:ans,correct:item.en});
+    pool.push({q:'Vocab: How do you say "'+item.en+'" in French?',hint:'French',answers:[item.fr.toLowerCase()],correct:item.fr});
+  });
+  PHRASES.forEach(p=>{
+    pool.push({q:'Phrase: Translate "'+p.fr+'"',hint:'English',answers:[p.en.toLowerCase()],correct:p.en});
+  });
+  NUMBERS.forEach(n=>{
+    pool.push({q:'How do you say '+n.n+' in French?',hint:'French number',answers:[n.fr.toLowerCase()],correct:n.fr});
+    pool.push({q:'What number is "'+n.fr+'"?',hint:'Type the digit(s)',answers:[String(n.n)],correct:String(n.n)});
+  });
+  COLORS.forEach(c=>{
+    pool.push({q:'What color is "'+c.fr+'"?',hint:'English color',answers:[c.en.toLowerCase(),...c.en.toLowerCase().split('/').map(s=>s.trim())],correct:c.en});
+    pool.push({q:'How do you say "'+c.en+'" in French?',hint:'French color',answers:[c.fr.toLowerCase()],correct:c.fr});
+  });
+  BODY.forEach(b=>{
+    pool.push({q:'Body part: What is "'+b.fr+'" in English?',hint:'English',answers:[b.en.toLowerCase(),...b.en.toLowerCase().split('/').map(s=>s.trim())],correct:b.en});
+  });
+  DAYS.forEach(d=>{
+    pool.push({q:'What is "'+d.fr+'" in English?',hint:'Day/month/time word',answers:[d.en.toLowerCase()],correct:d.en});
+  });
+  FOOD.forEach(f=>{
+    pool.push({q:'Food: What is "'+f.fr+'" in English?',hint:'English food word',answers:[f.en.toLowerCase(),...f.en.toLowerCase().split('/').map(s=>s.trim())],correct:f.en});
+  });
+  return pool;
+}
+function getFilteredPool(){
+  if(!QUIZ_POOL.length)QUIZ_POOL=buildQuizPool();
+  if(quizMode==='verb')return QUIZ_POOL.filter(q=>q.q.startsWith('What does')&&!q.q.startsWith('Vocab')&&!q.q.startsWith('Food')&&!q.q.startsWith('Body')||q.q.startsWith('How do you say')&&!q.q.startsWith('Vocab')&&!q.q.includes('number')&&!q.q.includes('color')&&!q.q.startsWith('Food'));
+  if(quizMode==='conj')return QUIZ_POOL.filter(q=>q.q.startsWith('['));
+  if(quizMode==='vocab')return QUIZ_POOL.filter(q=>q.q.startsWith('Vocab')||q.q.startsWith('Phrase')||q.q.startsWith('How do you say')||q.q.startsWith('What number')||q.q.startsWith('How do you say')&&q.q.includes('number'));
+  return QUIZ_POOL;
+}
+function setQuizMode(mode){
+  quizMode=mode; quizScore=0; quizTotal=0; quizStreak=0; quizBest=0; quizCurrent=null; usedIndices.clear();
+  document.querySelectorAll('#quiz-mode-btns button').forEach(b=>{b.classList.remove('active');b.classList.add('secondary');});
+  const btn=document.getElementById('qmode-'+mode);
+  if(btn){btn.classList.add('active');btn.classList.remove('secondary');}
+  document.getElementById('quiz-feedback').style.display='none';
+  document.getElementById('quiz-score').textContent='';
+  nextQuestion();
+}
+function nextQuestion(){
+  document.getElementById('quiz-feedback').style.display='none';
+  document.getElementById('quiz-input').value='';
+  const pool=getFilteredPool();
+  let unused=pool.filter((_,i)=>!usedIndices.has(i));
+  if(unused.length<5){usedIndices.clear();unused=pool;}
+  const pick=unused[Math.floor(Math.random()*unused.length)];
+  const realIdx=pool.indexOf(pick); usedIndices.add(realIdx);
+  quizCurrent=pick;
+  document.getElementById('quiz-q').textContent=pick.q;
+  document.getElementById('quiz-hint').textContent=pick.hint+' — Press Enter to check';
+  document.getElementById('quiz-input').focus();
+  updateQuizScore();
+}
+function checkAnswer(){
+  if(!quizCurrent)return;
+  const raw=document.getElementById('quiz-input').value.trim().toLowerCase().replace(/^to /,'');
+  if(!raw)return;
+  const fb=document.getElementById('quiz-feedback');
+  quizTotal++;
+  const correct=quizCurrent.answers.some(a=>{
+    const c=a.replace(/^to /,'');
+    return raw===c||(c.length>3&&raw.length>2&&(c.includes(raw)&&raw.length/c.length>0.7||raw.includes(c)&&c.length/raw.length>0.7));
+  });
+  if(correct){
+    quizScore++; quizStreak++;
+    if(quizStreak>quizBest)quizBest=quizStreak;
+    const s=quizStreak>=10?' 🔥🔥 '+quizStreak+'!':quizStreak>=5?' 🔥 '+quizStreak+' streak!':'';
+    fb.className='quiz-feedback correct';
+    fb.textContent='✓ Correct!'+s+' → '+quizCurrent.correct;
+  } else {
+    quizStreak=0;
+    fb.className='quiz-feedback wrong';
+    fb.textContent='✗ Correct answer: '+quizCurrent.correct;
+  }
+  fb.style.display='block';
+  updateQuizScore();
+  setTimeout(nextQuestion,2200);
+}
+function updateQuizScore(){
+  const pct=quizTotal>0?Math.round(quizScore/quizTotal*100):0;
+  const streak=quizStreak>=3?' | 🔥 Streak: '+quizStreak:'';
+  const best=quizBest>=5?' | Best streak: '+quizBest:'';
+  const poolSize=getFilteredPool().length;
+  document.getElementById('quiz-score').textContent=quizTotal>0?'Score: '+quizScore+'/'+quizTotal+' ('+pct+'%)'+streak+best:'Start answering — '+poolSize+' questions in pool, never runs out!';
+}
+document.getElementById('quiz-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer();});
+// Escape key → Home
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(navEl.classList.contains('open')){closeNav();}else{navigate('home');}}});
+
+// ── INIT ──
+renderHome();
+buildVerbFilters();
+renderVerbs();
+renderVocabPage();
+renderNumbers();
+renderPhrasesPage();
+renderColors();
+renderDaysPage();
+renderBody();
+renderFoodPage();
+renderTravel();
+renderFamily();
+renderSchoolPage();
+renderWeather();
+renderEmotions();
+renderTenses();
+renderGrammar();
+renderArticles();
+renderPronouns();
+renderPrepositions();
+setQuizMode('verb');
+</script>
+</body>
+</html>
